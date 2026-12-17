@@ -10,7 +10,7 @@ Serve dist with any static HTTP server. For example, run `python3 -m http.server
 
 ## Design
 
-HTML holds the narrative and native controls. Canvas draws the imagined galaxy, experiment, journey and iris. A single NASA comparison asset supplies two clipped frames. NASA receives the image request with no referrer. The artistic fallback stays visible until both images decode. No external scripts, microphone, analytics, account database or AI calls. A journal entry stays in browser local storage until cleared. It is visible to anyone with that browser profile.
+HTML holds the narrative and native controls. Canvas draws the imagined galaxy, experiment, journey and iris. NASA supplies the Deep Field photo and the paired Pillars comparison. NASA receives the image request with no referrer. The artistic fallback stays visible until both images decode. No external scripts, microphone, analytics, account database or AI calls. A journal entry stays in browser local storage until cleared. It is visible to anyone with that browser profile.
 
 ## Review
 

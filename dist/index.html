@@ -17,13 +17,21 @@
 <button class="go" data-page="1">Begin the journey</button></div>
 </section>
 <section hidden>
-<div class="sky" id="field"><canvas width="900" height="900" id="lens" aria-label="An imagined field of stars"></canvas></div>
-<div><small>01　 /　 Artistic model</small>
-<h2>What lives in <br>the dark?</h2>
-<p>Vera　“Pick a dark patch between two stars. If we could collect fainter light, would it still look empty?”</p>
-<label for="exposure">Collect more light</label><input type="range" id="exposure" min="0" max="100" value="4">
+<div><div id="field">
+<canvas width="900" height="900" id="lens" aria-label="An imagined field of stars"></canvas>
+<img hidden id="deep" referrerpolicy="no-referrer" alt="Hubble Deep Field North, a mosaic filled with distant galaxies of different colours and shapes">
+<div id="reticle"></div></div>
+<div class="ends"><button id="switch">Simulated sky</button><button id="zoom">Magnify 3×</button></div></div>
+<div><small id="fieldtype">01　 /　 Hubble · December 1995</small>
+<h2>Is it empty?</h2>
+<p id="question">Vera　“Hold a pin at arm’s length. That tiny head could hide the patch of sky Hubble watched for ten days. How many galaxies do you think it found?”</p>
+<label for="exposure" id="collect">Collect more light</label><input type="range" id="exposure" min="0" max="100" value="0">
 <output id="count"></output>
-<p class="fine">Drag across the stars to turn the field. This imagined sky illustrates a detection threshold.</p>
+<p id="reveal" class="fine"></p>
+<details><summary>How Hubble made this image</summary>
+<p>Hubble combined 342 exposures through different filters. The slider changes brightness on the finished mosaic. It cannot replay the individual exposures. The stepped edge is the camera footprint.</p>
+<p>Image by R. Williams (STScI), the Hubble Deep Field Team and NASA/ESA. <a href="https://science.nasa.gov/image-detail/full-wfpc2-mosaic-full-resolution/" target="_blank" rel="noopener">Original Deep Field</a></p>
+<p>The later <a href="https://science.nasa.gov/image-detail/hubble-sees-galaxies-galore/" target="_blank" rel="noopener">Ultra Deep Field</a> shows about 10,000 galaxies in another patch. <a href="https://science.nasa.gov/universe/galaxies/" target="_blank" rel="noopener">Galaxies vary enormously</a> in star count.</p></details>
 <button data-page="0">Back</button> <button class="go" data-page="2">Look through dust</button></div>
 </section>
 <section hidden>
@@ -43,13 +51,18 @@
 <button data-page="1">Back</button> <button class="go" data-page="3">Follow the light</button></div>
 </section>
 <section hidden>
-<div class="sky"><canvas id="clock" width="900" height="900" aria-label="A light path between a source and Earth"></canvas></div>
-<div><small>03　 /　 Light travel time</small><h2>Every glance <br>looks back.</h2>
-<p id="object"></p><output id="delay"></output>
-<input type="range" id="distance" min="0" max="2" value="2" aria-label="Light source">
-<div class="ends fine"><span>Sun</span><span>Proxima</span><span>Pillars</span></div>
-<p id="thought"></p>
-<details><summary>How the model works</summary><p>A light-year measures distance. The numbers are approximate travel times to Earth. Spacing and motion are illustrative. With sound on, longer journeys play lower notes.</p><a target="_blank" rel="noopener" href="https://science.nasa.gov/exoplanets/what-is-a-light-year/">NASA · What is a light-year?</a></details>
+<div class="race">
+<canvas id="clock" width="1000" height="620" aria-label="Four simultaneous pulses headed towards Earth, each travelling the same distance per second"></canvas>
+<div class="ends"><output id="elapsed">0.00 s</output><span id="rate">Real time · 1×</span></div>
+<div class="ends"><button class="go" id="launch">Send light</button><button id="reset">Reset</button><button id="skip">Next arrival</button></div>
+</div>
+<div><small>03　 /　 Light travel time</small><h2>Still waiting.</h2>
+<p id="thought" role="status">Send four flashes towards Earth at once. Watch the Moon’s signal arrive, then look at the Sun’s.</p>
+<div class="rates"><button data-rate="1" aria-pressed="true">Real time</button><button data-rate="60">1 min/s</button><button data-rate="31557600">1 yr/s</button><button data-rate="31557600000">1,000 yr/s</button></div>
+<p id="remaining" class="fine"></p>
+<details><summary>How the clocks work</summary><p>Each row spans a different distance. The dot shows the fraction travelled. Bodies are enlarged. The timer starts at 1× and pauses when you leave this chapter or hide the tab. Next arrival jumps the clock.</p>
+<p>We use 299,792.458 km/s in vacuum, mean lunar separation and one astronomical unit. Actual distances vary. Stellar and nebular times are approximate. This is a thought experiment with fixed endpoints.</p>
+<a target="_blank" rel="noopener" href="https://science.nasa.gov/moon/by-the-numbers/">NASA distances</a> · <a target="_blank" rel="noopener" href="https://physics.nist.gov/cuu/Constants/Value/c.html">NIST</a> · <a target="_blank" rel="noopener" href="https://science.nasa.gov/exoplanets/what-is-a-light-year/">Light-years</a></details>
 <button data-page="2">Back</button> <button class="go" data-page="4">Come home</button></div>
 </section>
 <section hidden>
@@ -65,8 +78,8 @@
 </main>
 <footer><span id="progress">Prologue　 /　 Artistic sky</span><button id="motion">Pause motion</button></footer>
 <dialog><div class="ends"><small>First light</small><button id="close">Close</button></div>
-<button data-page="0">00　The Observer</button><button data-page="1">01　Faint stars</button><button data-page="2">02　Pillars of Creation</button><button data-page="3">03　Light travel time</button><button data-page="4">04　Your journal</button>
+<button data-page="0">00　The Observer</button><button data-page="1">01　Hubble Deep Field</button><button data-page="2">02　Pillars of Creation</button><button data-page="3">03　Light travel time</button><button data-page="4">04　Your journal</button>
 <p class="fine">Original text by Tomorrow Gazette. Vera’s lines are captions. The optional score is synthesised in your browser.</p>
 <a href="https://tg-arcade.peppylace32.chatgpt.site/">Visit the Arcade</a></dialog>
-<script src="light.js"></script>
+<script src="travel.js"></script><script src="light.js"></script>
 </html>

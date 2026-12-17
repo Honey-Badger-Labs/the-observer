@@ -50,3 +50,15 @@ p{margin:10px 0 16px}small,footer{font-size:11px}#pair{max-width:52svh;margin:au
 @media(max-width:380px){header a{max-width:88px}header button{font-size:13px}footer{letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 h1:focus,h2:focus{outline:none}.still section{animation:none}#pair #webb{left:-104%}body{overflow-x:hidden}
+#field{position:relative;aspect-ratio:1;background:#01030a;overflow:hidden;border:1px solid #48628680;border-radius:14px;touch-action:pan-y;cursor:crosshair}
+#deep,#lens{width:100%;height:100%;object-fit:contain;display:block}
+#reticle{position:absolute;inset:40%;border:1px solid #ffdb9f77;border-radius:50%;pointer-events:none}
+#field img{pointer-events:none}
+.rates{display:flex;gap:7px;flex-wrap:wrap}
+.rates button,.race button{padding:10px 13px}
+.rates [aria-pressed=true]{color:#101827;background:#a0e0f9}
+.race .ends{margin:14px 0;flex-wrap:wrap}
+#elapsed{font-size:20px}#rate{font-size:14px}
+#clock{background:linear-gradient(140deg,#0b162c9c,#1119324d);border-radius:16px}
+@media(max-width:800px){#field{max-width:48svh;margin:auto}.race button,.rates button{font-size:13px;padding:10px}.ends{margin-bottom:12px}.race .ends{gap:4px}#thought{font-size:15px}}
+#field:has(img.zoomed){touch-action:none}
