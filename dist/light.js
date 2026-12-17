@@ -293,9 +293,10 @@ $('#audio').onclick=async()=>{
  }catch{$('#audio').textContent='Audio unavailable'}
 }
 document.onvisibilitychange=()=>{if(document.hidden){if(page===4)voyage.stop();halt();stopFlight()};if(sound)document.hidden?ac.suspend():ac.resume()}
+let animationId
 function frame(t){
  const delta=Math.min(t-prev,60)
- if(!paused&&delta>=32){
+ if(!paused&&(page===4||delta>=32)){
   prev=t;age+=delta
   if(page===0)$('#spiral').style.transform='rotate(-23deg) scaleY(.77) rotate('+age*.000026+'rad)'
   if(page===1&&diving){
@@ -307,12 +308,13 @@ function frame(t){
   if(page===4)voyage.tick(t)
   if(page===5)$('#iris').style.transform='scale('+(1+.018*Math.sin(age*.001))+')'
  }
- if(!paused)requestAnimationFrame(frame)
+ if(!paused)animationId=requestAnimationFrame(frame)
 }
 function motion(){
+ cancelAnimationFrame(animationId)
  $('#motion').textContent=paused?'Resume motion':'Pause motion'
  document.body.classList.toggle('still',paused)
- if(!paused)requestAnimationFrame(frame)
+ if(!paused)animationId=requestAnimationFrame(frame)
 }
 $('#motion').onclick=()=>{paused=!paused;if(paused){if(page===4)voyage.stop();halt();stopFlight()};motion()};motion()
 const dialog=$('dialog')

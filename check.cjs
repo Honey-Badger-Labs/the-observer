@@ -60,3 +60,16 @@ for(let n=0;n<=600;n++){
  })
 }
 console.log('Camera continuity and nested placement passed')
+const moving=fs.readFileSync('dist/voyage.js','utf8')
+assert(!moving.includes('layers.delete('))
+assert(!moving.includes('function portrait('))
+for(let i=0;i<stops.length-1;i++){
+ const a=stops[i][0],b=stops[i+1][0]
+ let previous=Infinity
+ for(let j=0;j<=120;j++){
+  const size=project(a+(b-a)*j/120)[i].s
+  assert(size<previous)
+  previous=size
+ }
+}
+console.log('Monotonic zoom and scene retention checks passed')
