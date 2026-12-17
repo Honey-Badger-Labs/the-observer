@@ -268,7 +268,7 @@ function ping(n){
 }
 function music(){
  if(!sound||document.hidden)return
- const n=[0,5,7,-2,0][page],melody=[12,19,24,16,26,19,28,24]
+ const n=page===4?voyage.key():[0,5,7,-2,0,0][page],melody=[12,19,24,16,26,19,28,24]
  tone(n+melody[bar%8],0,.026,5)
  if(bar%4===0){tone(n-12,0,.055,10);tone(n+7,.4,.034,9)}
  bar++
@@ -285,7 +285,7 @@ $('#audio').onclick=async()=>{
   if(sound){tone(-9,0,.08,.5);tone(-10,.26,.065,.5);music()}
  }catch{$('#audio').textContent='Audio unavailable'}
 }
-document.onvisibilitychange=()=>{if(document.hidden){halt();stopFlight()};if(sound)document.hidden?ac.suspend():ac.resume()}
+document.onvisibilitychange=()=>{if(document.hidden){if(page===4)voyage.stop();halt();stopFlight()};if(sound)document.hidden?ac.suspend():ac.resume()}
 function frame(t){
  const delta=Math.min(t-prev,60)
  if(!paused&&delta>=32){
@@ -297,7 +297,8 @@ function frame(t){
    expose()
   }
   if(page===3&&running)tickFlight()
-  if(page===4)$('#iris').style.transform='scale('+(1+.018*Math.sin(age*.001))+')'
+  if(page===4)voyage.tick(t)
+  if(page===5)$('#iris').style.transform='scale('+(1+.018*Math.sin(age*.001))+')'
  }
  if(!paused)requestAnimationFrame(frame)
 }
@@ -306,18 +307,19 @@ function motion(){
  document.body.classList.toggle('still',paused)
  if(!paused)requestAnimationFrame(frame)
 }
-$('#motion').onclick=()=>{paused=!paused;if(paused){halt();stopFlight()};motion()};motion()
+$('#motion').onclick=()=>{paused=!paused;if(paused){if(page===4)voyage.stop();halt();stopFlight()};motion()};motion()
 const dialog=$('dialog')
-$('#index').onclick=()=>{halt();stopFlight();dialog.showModal()}
+$('#index').onclick=()=>{if(page===4)voyage.stop();halt();stopFlight();dialog.showModal()}
 $('#close').onclick=()=>dialog.close()
 function show(i){
  dialog.close()
- halt();stopFlight();page=i
+ if(page===4)voyage.stop();halt();stopFlight();page=i
  pages.forEach((s,j)=>s.hidden=i!==j)
- $('#progress').textContent=[plate.hidden?'Prologue　 /　 Artistic sky':'Prologue　 /　 Sky survey','01　 /　 Perception','02　 /　 Wavelength','03　 /　 Time','04　 /　 Meaning'][i]
+ $('#progress').textContent=[plate.hidden?'Prologue　 /　 Artistic sky':'Prologue　 /　 Sky survey','01　 /　 Perception','02　 /　 Wavelength','03　 /　 Time','04　 /　 Scale','05　 /　 Meaning'][i]
  const heading=pages[i].querySelector('h1,h2')
  heading.tabIndex=-1;heading.focus({preventScroll:true});scrollTo(0,0)
- if(i===3){controls();clock()}
+ if(i===4)voyage.enter()
+ else if(i===3){controls();clock()}
  else [0,7,12,16].forEach((n,j)=>tone(n+i,.35*j))
 }
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(Number(b.dataset.page)))

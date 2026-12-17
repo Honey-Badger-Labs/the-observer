@@ -14,3 +14,7 @@ The lunar and solar paths use [NASA distances](https://science.nasa.gov/moon/by-
 The opening [DSS2 red plate](https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FDSS2%2Fred&fmt=html&get=record) is bundled from [CDS HiPS2FITS](https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fred&width=1024&height=1024&fov=1&projection=TAN&coordsys=icrs&ra=189.205833&dec=62.216111&format=jpg), centred on the [STScI field coordinates](https://www.stsci.edu/ftp/science/hdf/project/field.html) at 189.205833°, +62.216111°. A 3 arcminute guide circle in a one-degree field expands 20×. The dissolve illustrates the target area without claiming precise alignment or a continuous observation.
 
 The echo model assumes lossless, instantaneous reflections at stationary endpoints. At more than three crossings per display second, a steady beam replaces fast motion. The round-trip count still follows the same clock.
+
+## Cosmic scale
+
+The scale slider stores log10 of a representative length in metres, from a centimetre to roughly 93 billion light-years across the [observable universe](https://kids.esa.int/the_universe/). Values mix object diameters, separations and scene widths. They are neither lookback times nor a measurement of the full universe. The outer circle is observer-relative. [NASA’s cosmic web illustration](https://science.nasa.gov/image-detail/the-cosmic-web-artists-impression/) explains the filament and void motif. All eleven views are drawn locally. Sky positions, geography, the observer and city lights are illustrative.

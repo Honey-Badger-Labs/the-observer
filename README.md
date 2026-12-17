@@ -15,3 +15,7 @@ HTML holds the narrative and native controls. Canvas draws the imagined galaxy, 
 ## Review
 
 Test a narrow phone, reduced motion, keyboard, offline image fallback, blocked storage and headphones. Follow every chapter twice. Verify that sound requires a gesture, sliders work by keyboard and returning never silently deletes a note. Never attach real journal entries to issues. A GitHub merge does not deploy the separate private preview. Record the deployed revision on each release.
+
+## Cosmic scale
+
+Choose Explore cosmic scale on the title screen or follow the light chapter. Travel out takes about 53 seconds and Return home takes about 34 seconds at normal rendering speed. The direction changes captions and musical cues. Any slider input stops playback. Chapter changes and backgrounding pause the journey. The four-layer cache in dist/voyage.js bounds memory use. Test both directions, manual stepping and the Home and End keys. Run node check.cjs to check scale anchors, navigation and reflection maths.

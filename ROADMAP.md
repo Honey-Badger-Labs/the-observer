@@ -21,3 +21,7 @@ First verify image delivery and alignment on Android. Explore a tiled Roman pano
 ## Contributing
 
 Propose one observable change per PR. Include primary evidence, uncertainty, media rights, fallback, performance impact and phone test steps. Reviewers should try to disprove the strongest claim and report reproducible problems. Defer cross-project dependencies until those projects can continue to run independently.
+
+## Beyond Human Perception
+
+The first instalment adds a logarithmic journey from the iris to the observable horizon and a separately written return. Next, prototype a cosmic calendar using the same transport controls. Future experiments could compare wavelengths and physical models. Keep data provenance visible, preserve the low-motion path and separate conceptual imagery from observations.
