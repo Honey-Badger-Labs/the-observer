@@ -65,8 +65,6 @@ h1:focus,h2:focus{outline:none}.still section{animation:none}#pair #webb{left:-1
 #plate,#survey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #plate{border-radius:50%;mask-image:radial-gradient(black 51%,transparent 71%)}
 #cosmos.ready:after,#reticle{content:"";position:absolute;inset:47.5%;border:1.5px solid #ffdb98;box-shadow:0 0 9px #ffbd4866;border-radius:50%;pointer-events:none}
-#field .flight{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#081427ed;white-space:nowrap;border-color:#ffdb98;color:#ffdfaa}
-#field .flight:hover{background:#152842}
 .shortcut{margin-top:9px}
 #voyage{grid-template-columns:1.3fr 1fr;gap:3%;padding:0}
 .portal{position:relative;width:min(100%,73svh);justify-self:center;mask-image:radial-gradient(ellipse,black 61%,transparent 76%)}
@@ -88,3 +86,26 @@ h1:focus,h2:focus{outline:none}.still section{animation:none}#pair #webb{left:-1
 .console{width:100%}.limits{margin-bottom:8px}
 }
 #ruler output{text-transform:none;letter-spacing:.04em}#power{min-height:22px}
+.instrument{width:100%;min-width:0;max-width:min(100%,max(340px,64svh));margin-inline:auto}
+.instrument .ends{margin:0}
+.instrument input[type=range]{height:44px;margin:0;touch-action:pan-y}
+.instrument label{display:block;margin-top:6px;font-size:15px}
+.field-actions{display:flex;gap:6px;flex-wrap:wrap}
+.field-actions button,.rates button{flex:auto;padding:10px 8px}
+#count{display:block;margin-top:9px}
+.portal{margin-inline:auto;width:min(100%,54svh)}
+.instrument .limits{margin-bottom:10px}
+.race .rates{display:grid;grid-template-columns:repeat(4,1fr)}
+.rates button{padding-inline:4px}
+@media(max-width:800px){
+ .instrument{max-width:520px;margin:0 auto 16px}
+ .race{margin-bottom:16px}
+ .portal{width:min(100%,39svh)}
+ .instrument .limits{margin-bottom:6px}
+ .race .ends{margin:7px 0}
+ .race .rates{gap:4px}
+ .rates button{font-size:12px;padding:8px 2px}
+ .pilot button{padding:9px 5px}
+ #dive{flex-basis:100%}
+}
+@media(max-width:350px){.race .rates{grid-template-columns:1fr 1fr}}

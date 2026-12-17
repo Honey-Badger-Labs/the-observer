@@ -17,17 +17,18 @@
 <button class="go" data-page="1">Begin the journey</button> <button class="shortcut" data-page="4">Explore cosmic scale ↗</button></div>
 </section>
 <section hidden>
-<div><div id="field">
+<div class="instrument"><div id="field">
 <canvas width="900" height="900" id="lens" aria-label="An imagined field of stars"></canvas>
 <img hidden id="deep" referrerpolicy="no-referrer" alt="Hubble Deep Field North, a mosaic filled with distant galaxies of different colours and shapes">
 <img hidden id="survey" alt="Digitized Sky Survey, with Hubble’s target circled" referrerpolicy="no-referrer">
-<div id="reticle"></div><button class="flight" id="dive" hidden>Zoom into the circle</button></div>
-<div class="ends"><button id="switch">Simulated sky</button><button id="zoom">Magnify 3×</button></div></div>
+<div id="reticle"></div></div>
+<label for="exposure" id="collect">Collect more light</label><input type="range" id="exposure" min="0" max="100" value="0">
+<div class="field-actions"><button class="go" id="dive" hidden>Zoom into the circle</button><button id="zoom">Magnify 3×</button><button id="switch">Simulated sky</button></div>
+<output id="count"></output>
+</div>
 <div><small id="fieldtype">01　 /　 Hubble · December 1995</small>
 <h2>Is it empty?</h2>
 <p id="question">Vera　“Hold a pin at arm’s length. That tiny head could hide the patch of sky Hubble watched for ten days. How many galaxies do you think it found?”</p>
-<label for="exposure" id="collect">Collect more light</label><input type="range" id="exposure" min="0" max="100" value="0">
-<output id="count"></output>
 <p id="reveal" class="fine"></p>
 <details><summary>How Hubble made this image</summary>
 <p>The opening photograph is a one-degree cutout from the Digitized Sky Survey 2 red plates (STScI, via CDS HiPS2FITS). The circle marks the approximate size of the <a href="https://www.stsci.edu/ftp/science/hdf/project/field.html" target="_blank" rel="noopener">original target</a>. The zoom dissolves between separate observations with different orientations.</p>
@@ -37,12 +38,12 @@
 <button data-page="0">Back</button> <button class="go" data-page="2">Look through dust</button></div>
 </section>
 <section hidden>
-<div><div id="pair" style="--x:50%">
+<div class="instrument"><div id="pair" style="--x:50%">
 <canvas id="dust" width="620" height="620"></canvas>
 <div id="observations" hidden><img id="nasa" alt="Visible light from Hubble, dark columns of dust" referrerpolicy="no-referrer"><div class="clip"><img id="webb" alt="Near-infrared light from Webb, revealing stars through the dust" referrerpolicy="no-referrer"></div></div>
 <div class="line"></div></div>
-<div class="ends"><button id="visible">Hubble</button><button id="infra">Webb</button></div>
-<input aria-label="Reveal Webb from the right" id="compare" type="range" value="50"></div>
+<input aria-label="Reveal Webb from the right" id="compare" type="range" value="50">
+<div class="ends"><button id="visible">Hubble</button><button id="infra">Webb</button></div></div>
 <div><small id="kind">02　 /　 Illustrative dust model</small>
 <h2>The same sky, <br>another light.</h2>
 <p>Find the tip of the tallest pillar. Slide the dividing line. Which points of light disappear?</p>
@@ -57,10 +58,10 @@
 <canvas id="clock" width="1000" height="620" aria-label="Four pulses bouncing between Earth and their sources on separate distance scales"></canvas>
 <div class="ends"><output id="elapsed">0.00 s</output><span id="rate">Real time · 1×</span></div>
 <div class="ends"><button class="go" id="launch">Send light</button><button id="reset">Reset</button><button id="skip">Next milestone</button></div>
+<div class="rates"><button data-rate="1" aria-pressed="true">Real time</button><button data-rate="60">1 min/s</button><button data-rate="31557600">1 yr/s</button><button data-rate="31557600000">1,000 yr/s</button></div>
 </div>
 <div><small>03　 /　 Light travel time</small><h2>There and back.</h2>
 <p id="thought" role="status">Imagine a perfect mirror at each end. Watch the Moon’s flash come back. How far has sunlight got?</p>
-<div class="rates"><button data-rate="1" aria-pressed="true">Real time</button><button data-rate="60">1 min/s</button><button data-rate="31557600">1 yr/s</button><button data-rate="31557600000">1,000 yr/s</button></div>
 <p id="remaining" class="fine"></p>
 <details><summary>How the clocks work</summary><p>Each row spans a different distance. The dot shows the fraction travelled. Bodies are enlarged. The timer starts at 1× and pauses when you leave this chapter or hide the tab. Next milestone jumps to each signal’s first arrival and first return. Fast repeats become a steady line. The counter tracks completed round trips.</p>
 <p>We use 299,792.458 km/s in vacuum, mean lunar separation and one astronomical unit. Actual distances vary. Stellar and nebular times are approximate. This is a thought experiment with fixed endpoints.</p>
@@ -68,16 +69,18 @@
 <button data-page="2">Back</button> <button class="go" data-page="4">Beyond our sky</button></div>
 </section>
 <section hidden id="voyage">
+<div class="instrument">
 <div class="portal"><canvas id="atlas" width="1000" height="1000" aria-label="Illustrated voyage from a human iris to the cosmic web"></canvas>
 <div id="ruler"><span>Approx. scale</span> <output id="spanSize"></output></div></div>
-<div class="console"><small id="stage"></small>
-<h2 id="place">Inside an eye</h2>
-<p id="voice"></p>
 <div class="ends"><label for="distance">Explore scale</label><span id="power"></span></div>
 <input id="distance" type="range" min="-2" max="26.9446" step="any" value="-2">
 <div class="ends limits"><span>Eye</span><span>Observable universe</span></div>
 <div class="pilot"><button class="go" id="sail">Travel out</button><button id="return">Return home</button></div>
 <div class="pilot"><button id="nearer">← Closer</button><button id="farther">Farther →</button><button data-page="5">Journal</button></div>
+</div>
+<div class="console"><small id="stage"></small>
+<h2 id="place">Inside an eye</h2>
+<p id="voice"></p>
 <details><summary>About the scale &amp; score</summary><p>Each step of one power of ten multiplies the scale by ten. The readout gives a sense of size. The illustrations compress distances and enlarge small objects for visibility. They are imagined views, with a Southern African landscape, stylised orbits and a simulated cosmic web. The outer circle marks what we can observe from here. Space may continue beyond it.</p>
 <p>Switch sound on for the score. Use the arrow buttons to step between scenes. The slider stops automatic travel.</p>
 <a href="https://science.nasa.gov/image-detail/the-cosmic-web-artists-impression/" target="_blank" rel="noopener">NASA · Cosmic web</a> · <a href="https://kids.esa.int/the_universe/" target="_blank" rel="noopener">ESA · Observable universe</a></details>

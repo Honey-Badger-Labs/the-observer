@@ -35,3 +35,8 @@ stops.forEach(([z],i)=>{
 assert.equal(scaleLabel(-2),'1 cm')
 assert.equal(scaleLabel(26.9446),'93B light-years')
 console.log('All eleven scale landmarks passed')
+// Keep each instrument together, above captions even in single-column layout.
+for(const ids of [['field','exposure','dive','switch','question'],['pair','compare','visible','caption'],['clock','launch','data-rate','thought'],['atlas','distance','sail','nearer','voice']]){
+ const order=ids.map(id=>html.indexOf(id==='data-rate'?id:'id="'+id+'"'))
+ assert(order.every((n,i)=>n>=0&&(!i||n>order[i-1])),ids.join(' → '))
+}
