@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030711">
+<title>The Observer · First Light</title>
+<link rel="stylesheet" href="style.css">
+<canvas id="night" aria-hidden="true"></canvas>
+<header><a href="https://honey-badger-labs.github.io/">Tomorrow Gazette</a><nav>
+<button id="audio" aria-pressed="false">Sound off</button><button id="index">Chapters</button></nav></header>
+<main>
+<section class="intro">
+<div class="sky" id="cosmos"><canvas id="spiral" width="1100" height="1100" aria-label="A stylised galaxy with a luminous core"></canvas></div>
+<div><small>First light　 /　 An interactive journey</small>
+<h1>The Observer</h1>
+<p>How much of the universe fits inside an eye?</p>
+<button class="go" data-page="1">Begin the journey</button></div>
+</section>
+<section hidden>
+<div class="sky" id="field"><canvas width="900" height="900" id="lens" aria-label="An imagined field of stars"></canvas></div>
+<div><small>01　 /　 Artistic model</small>
+<h2>What lives in <br>the dark?</h2>
+<p>Vera　“Pick a dark patch between two stars. If we could collect fainter light, would it still look empty?”</p>
+<label for="exposure">Collect more light</label><input type="range" id="exposure" min="0" max="100" value="4">
+<output id="count"></output>
+<p class="fine">Drag across the stars to turn the field. This imagined sky illustrates a detection threshold.</p>
+<button data-page="0">Back</button> <button class="go" data-page="2">Look through dust</button></div>
+</section>
+<section hidden>
+<div><div id="pair" style="--x:50%">
+<canvas id="dust" width="620" height="620"></canvas>
+<div id="observations" hidden><img id="nasa" alt="Visible light from Hubble, dark columns of dust" referrerpolicy="no-referrer"><div class="clip"><img id="webb" alt="Near-infrared light from Webb, revealing stars through the dust" referrerpolicy="no-referrer"></div></div>
+<div class="line"></div></div>
+<div class="ends"><button id="visible">Hubble</button><button id="infra">Webb</button></div>
+<input aria-label="Reveal Webb from the right" id="compare" type="range" value="50"></div>
+<div><small id="kind">02　 /　 Illustrative dust model</small>
+<h2>The same sky, <br>another light.</h2>
+<p>Find the tip of the tallest pillar. Slide the dividing line. Which points of light disappear?</p>
+<p id="caption">While the telescope image loads, this drawing shows how dust can obscure stars.</p>
+<details><summary>Observation notes &amp; credits</summary><p>Two processed views of the Pillars of Creation in the Eagle Nebula, roughly 6,500 light-years away. The divide switches images, not a continuous spectrum. The colours represent selected filters. The two frames have different sky coverage at the corners.</p>
+<p>NASA, ESA, CSA, STScI, Hubble Heritage Project. Image processing by Joseph DePasquale, Anton Koekemoer and Alyssa Pagan (STScI).</p>
+<a target="_blank" rel="noopener noreferrer" href="https://science.nasa.gov/asset/webb/pillars-of-creation-hubble-and-webb-images-side-by-side/">NASA image and filter details</a></details>
+<button data-page="1">Back</button> <button class="go" data-page="3">Follow the light</button></div>
+</section>
+<section hidden>
+<div class="sky"><canvas id="clock" width="900" height="900" aria-label="A light path between a source and Earth"></canvas></div>
+<div><small>03　 /　 Light travel time</small><h2>Every glance <br>looks back.</h2>
+<p id="object"></p><output id="delay"></output>
+<input type="range" id="distance" min="0" max="2" value="2" aria-label="Light source">
+<div class="ends fine"><span>Sun</span><span>Proxima</span><span>Pillars</span></div>
+<p id="thought"></p>
+<details><summary>How the model works</summary><p>A light-year measures distance. The numbers are approximate travel times to Earth. Spacing and motion are illustrative. With sound on, longer journeys play lower notes.</p><a target="_blank" rel="noopener" href="https://science.nasa.gov/exoplanets/what-is-a-light-year/">NASA · What is a light-year?</a></details>
+<button data-page="2">Back</button> <button class="go" data-page="4">Come home</button></div>
+</section>
+<section hidden>
+<div class="sky"><canvas id="iris" width="1000" height="1000" aria-label="A human iris drawn from thousands of points of starlight"></canvas></div>
+<div><small>04　 /　 Reflection</small><h2>And here <br>you are.</h2>
+<p>Vera　“The light that left those pillars thousands of years ago has reached a place where someone can wonder about it.”</p>
+<label for="note">What did you see differently today?</label>
+<textarea id="note" rows="3" maxlength="1200" placeholder="A note to your future self…"></textarea>
+<p class="fine">Saved only in this browser on this device. Anyone using this browser profile may read it.</p>
+<button id="save">Save note</button> <button id="clear">Erase note</button><p id="message" role="status"></p>
+<button class="go" data-page="0">Begin again</button> <a href="https://tg-arcade.peppylace32.chatgpt.site/">Arcade</a></div>
+</section>
+</main>
+<footer><span id="progress">Prologue　 /　 Artistic sky</span><button id="motion">Pause motion</button></footer>
+<dialog><div class="ends"><small>First light</small><button id="close">Close</button></div>
+<button data-page="0">00　The Observer</button><button data-page="1">01　Faint stars</button><button data-page="2">02　Pillars of Creation</button><button data-page="3">03　Light travel time</button><button data-page="4">04　Your journal</button>
+<p class="fine">Original text by Tomorrow Gazette. Vera’s lines are captions. The optional score is synthesised in your browser.</p>
+<a href="https://tg-arcade.peppylace32.chatgpt.site/">Visit the Arcade</a></dialog>
+<script src="light.js"></script>
+</html>

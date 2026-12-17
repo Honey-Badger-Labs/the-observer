@@ -1,2 +1,17 @@
-# the-observer
-The Observer · First Light. An interactive journey through light, perception and meaning from Tomorrow Gazette.
+# The Observer · First Light
+
+[Open the owner preview](https://the-observer.peppylace32.chatgpt.site/) · [Tomorrow Gazette](https://honey-badger-labs.github.io/)
+
+How much of the universe fits inside an eye? Move from a threshold experiment to two observations of a single nebula, then trace the age of the light and record what changed for you.
+
+## Run
+
+Serve dist with any static HTTP server. For example, run `python3 -m http.server 8000 --directory dist --bind 127.0.0.1` and open http://127.0.0.1:8000/. Run `node check.cjs` for structural checks. No packages, build or API key.
+
+## Design
+
+HTML holds the narrative and native controls. Canvas draws the imagined galaxy, experiment, journey and iris. A single NASA comparison asset supplies two clipped frames. NASA receives the image request with no referrer. The artistic fallback stays visible until both images decode. No external scripts, microphone, analytics, account database or AI calls. A journal entry stays in browser local storage until cleared. It is visible to anyone with that browser profile.
+
+## Review
+
+Test a narrow phone, reduced motion, keyboard, offline image fallback, blocked storage and headphones. Follow every chapter twice. Verify that sound requires a gesture, sliders work by keyboard and returning never silently deletes a note. Never attach real journal entries to issues. A GitHub merge does not deploy the separate private preview. Record the deployed revision on each release.

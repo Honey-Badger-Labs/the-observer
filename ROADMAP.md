@@ -1,0 +1,23 @@
+# Direction
+
+Build a place to change a model of the universe through observation. Each chapter should invite a prediction, reveal evidence and leave room for a personal interpretation. Keep basic learning free. No paid dependencies in First Light.
+
+## 0.1 · First Light
+
+The opening and closing artwork share a generated point pattern. Observe how a brightness threshold affects a fictional field, compare two real observations and listen to an illustrative mapping of light travel time. Reflection remains local. Start with captions and optional synthesized audio.
+
+## 0.2 · Beyond the Visible
+
+First verify image delivery and alignment on Android. Explore a tiled Roman panorama with a documented footprint. Require an instrument record, image credits and a direct fallback. Compare overlapping sky areas only. Test network use before considering new hosting. Seek independent science and accessibility review before public launch.
+
+## Longer journeys
+
+- Scale and time can draw on Quantum Verse and The Unfolding. Keep real distances distinct from artistic transitions.
+- Connect Astronomy Through the Ages to changing models of the sky. Link Higher Dimensions and Psychedelic Mandelbrot to a separate mathematics lab.
+- Prototype a CERN event display with open data. Distinguish detector signals from reconstructed paths. Label simulated quantum circuits clearly.
+- Explore biology, perception and several philosophical perspectives. Do not present any single interpretation of meaning as an experimental result.
+- Consider an optional Citizen Passport after anonymous play and data deletion work end to end. Never import journal content into it.
+
+## Contributing
+
+Propose one observable change per PR. Include primary evidence, uncertainty, media rights, fallback, performance impact and phone test steps. Reviewers should try to disprove the strongest claim and report reproducible problems. Defer cross-project dependencies until those projects can continue to run independently.
