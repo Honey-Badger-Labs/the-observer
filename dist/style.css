@@ -62,3 +62,8 @@ h1:focus,h2:focus{outline:none}.still section{animation:none}#pair #webb{left:-1
 #clock{background:linear-gradient(140deg,#0b162c9c,#1119324d);border-radius:16px}
 @media(max-width:800px){#field{max-width:48svh;margin:auto}.race button,.rates button{font-size:13px;padding:10px}.ends{margin-bottom:12px}.race .ends{gap:4px}#thought{font-size:15px}}
 #field:has(img.zoomed){touch-action:none}
+#plate,#survey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#plate{border-radius:50%;mask-image:radial-gradient(black 51%,transparent 71%)}
+#cosmos.ready:after,#reticle{content:"";position:absolute;inset:47.5%;border:1.5px solid #ffdb98;box-shadow:0 0 9px #ffbd4866;border-radius:50%;pointer-events:none}
+#field .flight{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#081427ed;white-space:nowrap;border-color:#ffdb98;color:#ffdfaa}
+#field .flight:hover{background:#152842}

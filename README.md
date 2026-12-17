@@ -2,7 +2,7 @@
 
 [Open the owner preview](https://the-observer.peppylace32.chatgpt.site/) · [Tomorrow Gazette](https://honey-badger-labs.github.io/)
 
-How much of the universe fits inside an eye? Move from a threshold experiment to two observations of a single nebula, then trace the age of the light and record what changed for you.
+How much of the universe fits inside an eye? Zoom from a photographic sky survey into Hubble Deep Field North, move to two observations of a single nebula, then trace the age of the light and record what changed for you.
 
 ## Run
 
@@ -10,7 +10,7 @@ Serve dist with any static HTTP server. For example, run `python3 -m http.server
 
 ## Design
 
-HTML holds the narrative and native controls. Canvas draws the imagined galaxy, experiment, journey and iris. NASA supplies the Deep Field photo and the paired Pillars comparison. NASA receives the image request with no referrer. The artistic fallback stays visible until both images decode. No external scripts, microphone, analytics, account database or AI calls. A journal entry stays in browser local storage until cleared. It is visible to anyone with that browser profile.
+HTML holds the narrative and native controls. Canvas draws the imagined galaxy, experiment, journey and iris. NASA supplies the Deep Field photo and the paired Pillars comparison. The DSS2 red plate from CDS is bundled locally. NASA receives image requests with no referrer. The artistic fallback stays visible until both images decode. No external scripts, microphone, analytics, account database or AI calls. A journal entry stays in browser local storage until cleared. It is visible to anyone with that browser profile.
 
 ## Review
 

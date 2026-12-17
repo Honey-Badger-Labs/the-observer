@@ -47,19 +47,49 @@ function create(){
 create()
 const stars=Array.from({length:3700},()=>[rand()*tau,Math.sqrt(rand())*410,rand(),rand()])
 const deep=$('#deep'),exposure=$('#exposure')
+const plate=$('#plate'),survey=$('#survey'),dive=$('#dive')
+let diving=false,progress=0,zoomStart=0
+function halt(){diving=false;dive.textContent=+exposure.value===100?'Replay zoom':+exposure.value?'Continue zoom':'Zoom into the circle'}
+plate.onload=()=>{
+ plate.hidden=false;$('#spiral').hidden=true;$('#cosmos').classList.add('ready')
+ pages[0].querySelector('small').textContent='Ursa Major　 /　 Digitized Sky Survey'
+ pages[0].querySelector('p').textContent='Look inside the circle. Would you spend ten days photographing that?'
+ if(!page)$('#progress').textContent='Prologue　 /　 Sky survey'
+ survey.src=plate.src
+}
+survey.onload=()=>{if(!chosen&&!+exposure.value)real=true;expose()}
+plate.src='survey.jpg'
 let real=false,zoomed=false,chosen=false
 function expose(){
  const value=Number(exposure.value)
  $('#lens').hidden=real;deep.hidden=!real
  $('#fieldtype').textContent=real?'01　 /　 Hubble · December 1995':'01　 /　 Simulated star field'
  $('#switch').textContent=real?'Simulated sky':'Hubble Deep Field'
- $('#zoom').hidden=!real
- $('#reticle').hidden=!real||zoomed||value>20
- $('#question').textContent=real?'Vera　“Hold a pin at arm’s length. That tiny head could hide the patch of sky Hubble watched for ten days. How many galaxies do you think it found?”':'Vera　“Pick a dark patch between two stars. If we could collect fainter light, would it still look empty?”'
+ const archive=real&&survey.naturalWidth>0
+ survey.hidden=!archive||value>=65
+ dive.hidden=!archive||!deep.naturalWidth||zoomed
+ $('#zoom').hidden=!real||!deep.naturalWidth||value<95
+ $('#reticle').hidden=!archive||value>30
+ $('#collect').textContent=archive?'Sky survey → Hubble Deep Field':'Collect more light'
+ $('#question').textContent=real?'Vera　“Ten days of telescope time. One tiny patch near the Big Dipper. How many galaxies would you bet on?”':'Vera　“Pick a dark patch between two stars. If we could collect fainter light, would it still look empty?”'
  if(real){
-  deep.style.filter='brightness('+(.02+.98*(value/100)**1.75)+')'
-  $('#count').textContent=value>=95?'About 3,000 galaxies':value>=55?'First estimate · 1,500 galaxies':'1995　/　Near the Big Dipper'
-  $('#reveal').textContent=(value>=95?'Many galaxies hold billions of stars. Some of this light travelled 10 billion years. Magnify and drag to explore.':value>=55?'Astronomers revised that count. Keep going to the right.':'Slide to reveal Hubble’s finished photograph.')+' Brightness is simulated.'
+  const z=archive?Math.min(1,value/65):1
+  const scale=20**(z*z*(3-2*z))
+  survey.style.transform='scale('+scale+')'
+  $('#reticle').style.transform='scale('+scale+')'
+  $('#reticle').style.opacity=Math.max(0,1-value/30)
+  survey.style.opacity=deep.naturalWidth?Math.min(1,(65-value)/20):1
+  if(!zoomed)deep.style.transform='scale('+(archive?scale/20:1)+')'
+  const light=archive?Math.max(0,(value-45)/55):value/100
+  deep.style.filter='brightness('+(.16+.84*light)+')'
+  if(archive&&(!deep.naturalWidth||value<55)){
+   $('#fieldtype').textContent='01　 /　 Digitized Sky Survey · Red plate'
+   $('#count').textContent='Ursa Major　 /　 '+scale.toFixed(1)+'×'
+   $('#reveal').textContent=deep.naturalWidth?'Follow the circle into the photograph or drag the slider yourself.':'Hubble image pending. The NASA original is linked below.'
+  }else{
+   $('#count').textContent=value>=95?'About 3,000 galaxies':value>=70?'First estimate · 1,500 galaxies':'1995　/　Near the Big Dipper'
+   $('#reveal').textContent=(value>=95?'Many galaxies hold billions of stars. Magnify and drag to explore.':value>=70?'Astronomers revised that count. Keep going.':'Slide to reveal Hubble’s finished photograph.')+' Brightness is simulated.'
+  }
   return
  }
  $('#reveal').textContent='Drag to rotate this imaginary sky. The controls illustrate a detection threshold. '+(deep.naturalWidth?'':'If the photograph is unavailable, open the NASA original below.')
@@ -77,10 +107,16 @@ function expose(){
  }
  $('#count').textContent=total.toLocaleString('en')+' simulated stars visible'
 }
-$('#exposure').oninput=()=>{expose();ping(Number($('#exposure').value)/8)}
+dive.onclick=()=>{
+ if(diving){halt();return}
+ if(+exposure.value===100)exposure.value=0
+ if(paused){exposure.value=survey.hidden?0:100;halt();expose();return}
+ zoomStart=performance.now()-72*Number(exposure.value);diving=true;dive.textContent='Pause zoom';expose();tone(0)
+}
+exposure.oninput=()=>{halt();if(zoomed)$('#zoom').click();expose();ping(Number($('#exposure').value)/8)}
 expose()
 function drag(el,cb){
- el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);cb(e)}
+ el.onpointerdown=e=>{if(e.target.closest('button'))return;el.setPointerCapture(e.pointerId);cb(e)}
  el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))cb(e)}
 }
 drag($('#field'),e=>{
@@ -90,15 +126,15 @@ drag($('#field'),e=>{
  }else{angle=(e.clientX-r.left)/r.width*tau;expose()}
 })
 $('#switch').onclick=()=>{
- chosen=true
+ halt();if(zoomed)$("#zoom").click();chosen=true
  if(!deep.naturalWidth){$('#reveal').textContent='The photograph has not loaded. See the NASA original under the image notes.';return}
  real=!real;expose()
 }
 $('#zoom').onclick=()=>{
- zoomed=!zoomed;deep.classList.toggle('zoomed',zoomed);deep.style.transform=zoomed?'scale(3)':'none'
+ halt();zoomed=!zoomed;deep.style.transformOrigin='center';dive.hidden=zoomed||!survey.naturalWidth;deep.classList.toggle('zoomed',zoomed);deep.style.transform=zoomed?'scale(3)':'none'
  $('#zoom').textContent=zoomed?'Full field':'Magnify 3×'
 }
-deep.onload=()=>{real=!chosen;expose()}
+deep.onload=()=>{if(!chosen)real=true;expose()}
 deep.src='https://science.nasa.gov/wp-content/uploads/2023/07/51220197450-f7f9bb9095-o.jpg'
 const source='https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GFNQZAFP4YXE5X0JB9SXBFD9.png?fit=clip&h=618&w=1280'
 let loaded=false
@@ -143,44 +179,63 @@ function clock(){
  c.clearRect(0,0,1000,620)
  c.font='24px monospace';c.fillStyle='#a3d5ef';c.textAlign='right';c.fillText('EARTH',976,37)
  flights.forEach(([name,d,label,col],i)=>{
-  const y=126+143*i,f=Math.min(1,seconds/d),x=82+836*f
+  const {f,back,cycles}=echo(seconds,d)
+  const y=126+143*i,x=82+836*f,fast=running&&rate/d>3
   c.font='500 33px system-ui';c.fillStyle='#fff3dc';c.textAlign='left';c.fillText(name,42,y-48)
-  c.textAlign='right';c.fillStyle=f===1?'#91f9da':'#c9d8ec';c.font='28px system-ui';c.fillText((f===1?'Arrived · ':'')+label,967,y-48)
+  c.textAlign='right';c.fillStyle=f===1?'#91f9da':'#c9d8ec';c.font='28px system-ui';c.fillText(label+' one way',967,y-48)
+  c.font='26px monospace';c.textAlign='center';c.fillStyle=col
+  c.fillText((fast?'↔':back?'←':'→')+' '+cycles.toLocaleString('en')+' round trip'+(cycles===1?'':'s'),500,y+40)
   c.fillStyle='#39465f';c.fillRect(82,y-2,836,4)
-  c.fillStyle=col;c.fillRect(82,y-3,x-82,6)
+  const tail=back?Math.min(918,x+165):Math.max(82,x-165)
+  const beam=c.createLinearGradient(tail,y,x,y)
+  beam.addColorStop(0,col+'00');beam.addColorStop(1,col)
+  c.fillStyle=fast?col:beam;c.fillRect(fast?82:tail,y-3,fast?836:x-tail,6)
   glow(c,82,y,51,col+'88');dot(c,82,y,23,col)
   if(i===0)dot(c,91,y-5,18,'#51566b')
   if(i===3)for(let j=0;j<30;j++)dot(c,82+Math.sin(23*j)*j,y+Math.cos(j)*j,2,'#ffecd9')
   glow(c,918,y,56,f===1?'#89ffdbce':'#488bfc75')
   dot(c,918,y,23,'#70ddfe');dot(c,926,y-4,20,'#1e3f70')
-  if(seconds>0){glow(c,x,y,32,'#ffdf9e');dot(c,x,y,8,'#fff')}
+  if(seconds>0&&!fast){
+   glow(c,x,y,32,'#ffdf9e');dot(c,x,y,8,'#fff')
+   const since=(seconds%d)/Math.min(d*.24,.36*rate)
+   if(since<1){
+    c.globalAlpha=1-since;c.beginPath();c.arc(back?918:82,y,25+since*34,0,tau)
+    c.lineWidth=3;c.strokeStyle=col;c.stroke();c.globalAlpha=1
+   }
+  }
  })
  $('#elapsed').textContent=duration(seconds)
  $('#rate').textContent=rate===1?'Real time · 1×':rate===60?'1 minute / second':rate===year?'1 year / second':'1,000 years / second'
- const n=arrivals(seconds)
- $('#remaining').textContent=n===0?'Each row has its own scale. Start at real speed.':n===1?'Sunlight still has '+duration(flights[1][1]-seconds)+' to go.':n===2?'Proxima’s flash is '+(seconds/flights[2][1]*100).toFixed(5)+'% of the way here.':n===3?'The last signal still has '+duration(flights[3][1]-seconds)+' to travel.':'Four signals received.'
+ const n=reached(seconds)
+ $('#remaining').textContent=n===8?'All four signals have made it home.':('Next up · '+flights[Math.floor(n/2)][0]+(n%2?' first return':' → Earth')+' in '+duration(milestones[n]-seconds)+'. Each row has its own scale.')
 }
 function controls(){
- $('#launch').textContent=running?'Pause':arrivals(seconds)===4?'Replay':seconds?'Continue':'Send light'
- $('#skip').disabled=arrivals(seconds)===4
+ const done=reached(seconds)===milestones.length
+ $('#launch').textContent=running?'Pause':done?'Replay':seconds?'Continue':'Send light'
+ $('#skip').disabled=done
  document.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.rate)===rate))
 }
 function stopFlight(){running=false;controls()}
 function advance(t){
- const old=arrivals(seconds)
- seconds=Math.min(flights[3][1],t)
- const n=arrivals(seconds)
+ const old=reached(seconds)
+ seconds=Math.min(milestones.at(-1),t)
+ const n=reached(seconds)
  if(n!==old||seconds===0){
   $('#thought').textContent=[
-   'Send four flashes towards Earth at once. Watch the Moon’s signal arrive, then look at the Sun’s.',
-   'Moonlight has arrived. In that same 1.28 seconds, sunlight covered only 0.26% of its journey. Try 1 min/s.',
-   'Sunlight arrives after about 499 seconds. Nearly 390 one-way lunar crossings. Try 1 yr/s to meet the next flash.',
-   'More than four years have passed. Proxima’s signal is here. Try 1,000 yr/s for the Pillars.',
-   'About 6,500 years have passed. Imagine who might be here to receive a reply.'
+   'Imagine a perfect mirror at each end. Watch the Moon’s flash come back. How far has sunlight got?',
+   'Earth reflects the lunar flash. Sunlight has covered just 0.26% of its journey.',
+   'Back at the Moon in 2.56 seconds. How many round trips before sunlight arrives? Try 1 min/s.',
+   'Sunlight arrives. The lunar flash has already made 194 complete round trips.',
+   'The Sun gets its reply after 16 minutes and 38 seconds. Try 1 yr/s.',
+   'A child born when Proxima sent its flash is now four years old.',
+   'Back at Proxima, that child is eight and a half. Try 1,000 yr/s.',
+   'The Pillars’ light finally reaches Earth. Another 6,500 years for the reply.',
+   'Thirteen millennia for one exchange. What would you ask if someone else had to hear the answer?'
   ][n]
-  if(n>old)tone(28-n*5,0,.07,2)
+  if(n>old)tone(16-n*2,0,.07,2)
  }
- if(n===4)stopFlight()
+ if(n===milestones.length)stopFlight()
+ if(!running)controls()
  clock()
 }
 function tickFlight(){
@@ -190,12 +245,12 @@ function tickFlight(){
 }
 $('#launch').onclick=()=>{
  if(running){tickFlight();stopFlight();return}
- if(arrivals(seconds)===4){rate=1;advance(0)}
+ if(reached(seconds)===milestones.length){rate=1;advance(0)}
  if(paused){paused=false;motion()}
  running=true;last=performance.now();controls();tone(10)
 }
 $('#reset').onclick=()=>{rate=1;stopFlight();advance(0)}
-$('#skip').onclick=()=>{stopFlight();advance(flights[arrivals(seconds)][1])}
+$('#skip').onclick=()=>{stopFlight();advance(milestones[reached(seconds)])}
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
  tickFlight();rate=Number(b.dataset.rate);controls();clock()
 })
@@ -230,12 +285,17 @@ $('#audio').onclick=async()=>{
   if(sound){tone(-9,0,.08,.5);tone(-10,.26,.065,.5);music()}
  }catch{$('#audio').textContent='Audio unavailable'}
 }
-document.onvisibilitychange=()=>{if(document.hidden)stopFlight();if(sound)document.hidden?ac.suspend():ac.resume()}
+document.onvisibilitychange=()=>{if(document.hidden){halt();stopFlight()};if(sound)document.hidden?ac.suspend():ac.resume()}
 function frame(t){
  const delta=Math.min(t-prev,60)
  if(!paused&&delta>=32){
   prev=t;age+=delta
   if(page===0)$('#spiral').style.transform='rotate(-23deg) scaleY(.77) rotate('+age*.000026+'rad)'
+  if(page===1&&diving){
+   progress=(t-zoomStart)/72;exposure.value=progress
+   if(+exposure.value===100){halt();tone(12)}
+   expose()
+  }
   if(page===3&&running)tickFlight()
   if(page===4)$('#iris').style.transform='scale('+(1+.018*Math.sin(age*.001))+')'
  }
@@ -246,15 +306,15 @@ function motion(){
  document.body.classList.toggle('still',paused)
  if(!paused)requestAnimationFrame(frame)
 }
-$('#motion').onclick=()=>{paused=!paused;if(paused)stopFlight();motion()};motion()
+$('#motion').onclick=()=>{paused=!paused;if(paused){halt();stopFlight()};motion()};motion()
 const dialog=$('dialog')
-$('#index').onclick=()=>{stopFlight();dialog.showModal()}
+$('#index').onclick=()=>{halt();stopFlight();dialog.showModal()}
 $('#close').onclick=()=>dialog.close()
 function show(i){
  dialog.close()
- stopFlight();page=i
+ halt();stopFlight();page=i
  pages.forEach((s,j)=>s.hidden=i!==j)
- $('#progress').textContent=['Prologue　 /　 Artistic sky','01　 /　 Perception','02　 /　 Wavelength','03　 /　 Time','04　 /　 Meaning'][i]
+ $('#progress').textContent=[plate.hidden?'Prologue　 /　 Artistic sky':'Prologue　 /　 Sky survey','01　 /　 Perception','02　 /　 Wavelength','03　 /　 Time','04　 /　 Meaning'][i]
  const heading=pages[i].querySelector('h1,h2')
  heading.tabIndex=-1;heading.focus({preventScroll:true});scrollTo(0,0)
  if(i===3){controls();clock()}

@@ -12,4 +12,10 @@ function duration(t){
  if(t<year)return (t/86400).toFixed(1)+' days'
  return (t/year).toLocaleString('en',{maximumFractionDigits:3})+' years'
 }
-if(typeof module!=='undefined')module.exports={flights,year,arrivals,duration}
+const milestones=flights.flatMap(([,d])=>[d,2*d])
+function reached(t){return milestones.filter(d=>d<=t).length}
+function echo(t,d){
+ const legs=t/d,phase=legs%2
+ return {f:phase>=1?2-phase:phase,back:phase>=1,cycles:Math.floor(legs/2)}
+}
+if(typeof module!=='undefined')module.exports={flights,year,arrivals,duration,echo,milestones,reached}
