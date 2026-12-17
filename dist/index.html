@@ -55,16 +55,17 @@
 </section>
 <section hidden>
 <div class="race">
-<canvas id="clock" width="1000" height="620" aria-label="Four pulses bouncing between Earth and their sources on separate distance scales"></canvas>
+<canvas id="clock" width="1000" height="780" aria-label="Five pulses bouncing between Earth and their sources on separate distance scales"></canvas>
 <div class="ends"><output id="elapsed">0.00 s</output><span id="rate">Real time · 1×</span></div>
 <div class="ends"><button class="go" id="launch">Send light</button><button id="reset">Reset</button><button id="skip">Next milestone</button></div>
-<div class="rates"><button data-rate="1" aria-pressed="true">Real time</button><button data-rate="60">1 min/s</button><button data-rate="31557600">1 yr/s</button><button data-rate="31557600000">1,000 yr/s</button></div>
+<div class="rates"><button data-rate="1" aria-pressed="true">Real time</button><button data-rate="60">1 min/s</button><button data-rate="14400">4 hr/s</button><button data-rate="31557600">1 yr/s</button><button data-rate="31557600000">1,000 yr/s</button></div>
 </div>
 <div><small>03　 /　 Light travel time</small><h2>There and back.</h2>
 <p id="thought" role="status">Imagine a perfect mirror at each end. Watch the Moon’s flash come back. How far has sunlight got?</p>
+<p class="fine">Voyager 1 · At its <a href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" target="_blank" rel="noopener">November 2026 milestone</a>, a radio signal took a full day to reach Earth. Try 4 hr/s for a 12-second round trip.</p>
 <p id="remaining" class="fine"></p>
 <details><summary>How the clocks work</summary><p>Each row spans a different distance. The dot shows the fraction travelled. Bodies are enlarged. The timer starts at 1× and pauses when you leave this chapter or hide the tab. Next milestone jumps to each signal’s first arrival and first return. Fast repeats become a steady line. The counter tracks completed round trips.</p>
-<p>We use 299,792.458 km/s in vacuum, mean lunar separation and one astronomical unit. Actual distances vary. Stellar and nebular times are approximate. This is a thought experiment with fixed endpoints.</p>
+<p>We use 299,792.458 km/s in vacuum, mean lunar separation and one astronomical unit. Actual distances vary. Stellar and nebular times are approximate. Voyager 1 is fixed at one light-day for this experiment. The return assumes an instant reply. The spacecraft keeps moving.</p>
 <a target="_blank" rel="noopener" href="https://science.nasa.gov/moon/by-the-numbers/">NASA distances</a> · <a target="_blank" rel="noopener" href="https://physics.nist.gov/cuu/Constants/Value/c.html">NIST</a> · <a target="_blank" rel="noopener" href="https://science.nasa.gov/exoplanets/what-is-a-light-year/">Light-years</a></details>
 <button data-page="2">Back</button> <button class="go" data-page="4">Beyond our sky</button></div>
 </section>

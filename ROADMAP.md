@@ -4,7 +4,7 @@ Build a place to change a model of the universe through observation. Each chapte
 
 ## 0.1 · First Light
 
-The archival survey zoom reveals the original Hubble Deep Field, with the star model available separately. Four reflected signals compare round trips from the Moon through the Pillars. The fallback galaxy and closing artwork share a generated point pattern. Observe how a brightness threshold affects a fictional field, compare two real observations and listen to an illustrative mapping of light travel time. Reflection remains local. Start with captions and optional synthesized audio.
+The archival survey zoom reveals the original Hubble Deep Field, with the star model available separately. Five reflected signals compare round trips from the Moon through the Pillars. The fallback galaxy and closing artwork share a generated point pattern. Observe how a brightness threshold affects a fictional field, compare two real observations and listen to an illustrative mapping of light travel time. Reflection remains local. Start with captions and optional synthesized audio.
 
 ## 0.2 · Beyond the Visible
 

@@ -18,4 +18,6 @@ Test a narrow phone, reduced motion, keyboard, offline image fallback, blocked s
 
 ## Cosmic scale
 
-Choose Explore cosmic scale on the title screen or follow the light chapter. Travel out takes about 53 seconds and Return home takes about 34 seconds at normal rendering speed. The direction changes captions and musical cues. Any slider input stops playback. Chapter changes and backgrounding pause the journey. The four-layer cache in dist/voyage.js bounds memory use. Test both directions, manual stepping and the Home and End keys. Run node check.cjs to check scale anchors, navigation and reflection maths.
+Choose Explore cosmic scale on the title screen or follow the light chapter. Travel out takes about 60 seconds and Return home takes about 43 seconds at normal rendering speed. The direction changes captions and musical cues. Any slider input stops playback. Chapter changes and backgrounding pause the journey. The four-layer cache in dist/voyage.js bounds memory use. Test both directions, manual stepping and the Home and End keys. Run node check.cjs to check scale anchors, navigation and reflection maths.
+
+Each mount in dist/voyage.js places one scene in the next. project(z) computes the nested transforms in local coordinates. Use the same function for replay, reverse and manual changes. Physical distances are compressed for storytelling. Automated checks cover placement and continuity at the scene boundaries. Compare the iris, southern Africa and the solar orbit in both directions before changing the camera.

@@ -176,7 +176,7 @@ Promise.all([$('#nasa').decode(),$('#webb').decode()]).then(()=>{
 let seconds=0,rate=1,running=false,last=0
 function clock(){
  const c=$('#clock').getContext('2d')
- c.clearRect(0,0,1000,620)
+ c.clearRect(0,0,1000,780)
  c.font='24px monospace';c.fillStyle='#a3d5ef';c.textAlign='right';c.fillText('EARTH',976,37)
  flights.forEach(([name,d,label,col],i)=>{
   const {f,back,cycles}=echo(seconds,d)
@@ -190,9 +190,14 @@ function clock(){
   const beam=c.createLinearGradient(tail,y,x,y)
   beam.addColorStop(0,col+'00');beam.addColorStop(1,col)
   c.fillStyle=fast?col:beam;c.fillRect(fast?82:tail,y-3,fast?836:x-tail,6)
-  glow(c,82,y,51,col+'88');dot(c,82,y,23,col)
+  glow(c,82,y,51,col+'88');if(i===2){
+   c.save();c.translate(82,y);c.strokeStyle=col;c.lineWidth=4
+   c.beginPath();c.moveTo(-39,17);c.lineTo(31,-14);c.moveTo(-7,-30);c.lineTo(-7,30)
+   c.moveTo(10,-28);c.quadraticCurveTo(-18,0,10,28);c.lineTo(26,0);c.closePath();c.stroke()
+   c.fillStyle='#ffca7e';c.fillRect(-19,-10,16,20);c.restore()
+  }else dot(c,82,y,23,col)
   if(i===0)dot(c,91,y-5,18,'#51566b')
-  if(i===3)for(let j=0;j<30;j++)dot(c,82+Math.sin(23*j)*j,y+Math.cos(j)*j,2,'#ffecd9')
+  if(i===4)for(let j=0;j<30;j++)dot(c,82+Math.sin(23*j)*j,y+Math.cos(j)*j,2,'#ffecd9')
   glow(c,918,y,56,f===1?'#89ffdbce':'#488bfc75')
   dot(c,918,y,23,'#70ddfe');dot(c,926,y-4,20,'#1e3f70')
   if(seconds>0&&!fast){
@@ -205,9 +210,9 @@ function clock(){
   }
  })
  $('#elapsed').textContent=duration(seconds)
- $('#rate').textContent=rate===1?'Real time · 1×':rate===60?'1 minute / second':rate===year?'1 year / second':'1,000 years / second'
+ $('#rate').textContent=rate===1?'Real time · 1×':rate===60?'1 minute / second':rate===14400?'4 hours / second':rate===year?'1 year / second':'1,000 years / second'
  const n=reached(seconds)
- $('#remaining').textContent=n===8?'All four signals have made it home.':('Next up · '+flights[Math.floor(n/2)][0]+(n%2?' first return':' → Earth')+' in '+duration(milestones[n]-seconds)+'. Each row has its own scale.')
+ $('#remaining').textContent=n===milestones.length?'All five signals have made it home.':('Next up · '+flights[Math.floor(n/2)][0]+(n%2?' first return':' → Earth')+' in '+duration(milestones[n]-seconds)+'. Each row has its own scale.')
 }
 function controls(){
  const done=reached(seconds)===milestones.length
@@ -226,7 +231,9 @@ function advance(t){
    'Earth reflects the lunar flash. Sunlight has covered just 0.26% of its journey.',
    'Back at the Moon in 2.56 seconds. How many round trips before sunlight arrives? Try 1 min/s.',
    'Sunlight arrives. The lunar flash has already made 194 complete round trips.',
-   'The Sun gets its reply after 16 minutes and 38 seconds. Try 1 yr/s.',
+   'The Sun gets its reply after 16 minutes and 38 seconds. Voyager’s message is still far from Earth. Try 4 hr/s.',
+   'A day passes. Yesterday’s message from Voyager arrives. Earth sends a reply.',
+   'Two days for one exchange with Voyager. Proxima’s first signal is still years away. Try 1 yr/s.',
    'A child born when Proxima sent its flash is now four years old.',
    'Back at Proxima, that child is eight and a half. Try 1,000 yr/s.',
    'The Pillars’ light finally reaches Earth. Another 6,500 years for the reply.',

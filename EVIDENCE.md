@@ -1,7 +1,7 @@
 # Evidence register · 17 December 2026
 
 - [NASA Pillars comparison](https://science.nasa.gov/asset/webb/pillars-of-creation-hubble-and-webb-images-side-by-side/) supplies the 2022 comparison, approximate 6,500 light-year distance, dust interpretation, filters and the complete credit line reproduced in the interface. The divider crops two halves of the published composite. Different coverage and processing preclude pixel-level photometry or claims of change over time.
-- [NASA light-year explainer](https://science.nasa.gov/exoplanets/what-is-a-light-year/) supports the rounded Sun and Proxima travel times. The four tracks use independent scales. Arrival tones are artistic.
+- [NASA light-year explainer](https://science.nasa.gov/exoplanets/what-is-a-light-year/) supports the rounded Sun and Proxima travel times. The five tracks use independent scales. Arrival tones are artistic.
 - Art includes the spiral, iris, background sky and fallback drawing. The 3,700 random points illustrate a threshold and have no catalogue coordinates. No visitor can infer actual star counts from this model.
 - Keep observations, reconstructions, simulations, hypotheses, art and philosophy explicitly distinguished. Verify each new number and media licence at the original publisher. Document uncertainty, display transformations and the date checked.
 
@@ -18,3 +18,5 @@ The echo model assumes lossless, instantaneous reflections at stationary endpoin
 ## Cosmic scale
 
 The scale slider stores log10 of a representative length in metres, from a centimetre to roughly 93 billion light-years across the [observable universe](https://kids.esa.int/the_universe/). Values mix object diameters, separations and scene widths. They are neither lookback times nor a measurement of the full universe. The outer circle is observer-relative. [NASA’s cosmic web illustration](https://science.nasa.gov/image-detail/the-cosmic-web-artists-impression/) explains the filament and void motif. All eleven views are drawn locally. Sky positions, geography, the observer and city lights are illustrative.
+
+[Voyager 1](https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/) is fixed at its November 2026 one-light-day milestone, 86,400 light-seconds. An instant reply returns after 172,800 seconds. The animation at four hours per second therefore takes twelve seconds for a complete exchange. This is a snapshot, not telemetry.

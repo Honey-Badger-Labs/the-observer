@@ -95,7 +95,7 @@ h1:focus,h2:focus{outline:none}.still section{animation:none}#pair #webb{left:-1
 #count{display:block;margin-top:9px}
 .portal{margin-inline:auto;width:min(100%,54svh)}
 .instrument .limits{margin-bottom:10px}
-.race .rates{display:grid;grid-template-columns:repeat(4,1fr)}
+.race .rates{display:grid;grid-template-columns:repeat(5,1fr)}
 .rates button{padding-inline:4px}
 @media(max-width:800px){
  .instrument{max-width:520px;margin:0 auto 16px}
@@ -108,4 +108,4 @@ h1:focus,h2:focus{outline:none}.still section{animation:none}#pair #webb{left:-1
  .pilot button{padding:9px 5px}
  #dive{flex-basis:100%}
 }
-@media(max-width:350px){.race .rates{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.race .rates{grid-template-columns:repeat(3,1fr)}}

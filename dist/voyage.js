@@ -1,4 +1,4 @@
-// Metres in log10 space. The camera eases between illustrative compositions.
+// Metres in log10 space. Magnification is compressed between landmarks.
 const stops=[
  [-2,'Inside an eye','Light crosses a room. Your pupil widens. The universe has a way in.',0],
  [1,'Under southern skies','One person stands on a ridge. Keep your eye on them. How long until they disappear?',5],
@@ -23,7 +23,36 @@ function scaleLabel(z){
  const [unit,size]=m<1?['cm',.01]:m<1000?['m',1]:m<1e11?['km',1000]:m<9.46e15?['AU',1.496e11]:['ly',9.46073e15]
  return (m/size).toLocaleString('en',{maximumSignificantDigits:3,notation:m/size>=1e6?'compact':'standard'})+' '+(unit==='ly'?'light-years':unit)
 }
-if(typeof module!=='undefined')module.exports={stops,locate,scaleLabel}
+// Each inner scene has a permanent position and magnification in its parent.
+// Work in local coordinates to avoid subtracting astronomical world positions.
+const mounts=[
+ [-3,150,1660], // iris within the face on the ridge
+ [72,108,14],   // ridge among the valley lights
+ [14,160,23],   // southern Africa
+ [-262,57,8],
+ [4.8,-69.5,12],  // Earth's centre sits on the third orbit
+ [-184,96,18],
+ [209,-17,30],  // Sun in the spiral arm
+ [-205,87,9],
+ [78,-65,16],
+ [-86,37,14]
+]
+function project(z){
+ const [i,f]=locate(z),[x,y,r]=mounts[i]
+ const s=r**-f,pan=(1-s)/(1-1/r)
+ const frames=[]
+ frames[i]={x:x*pan,y:y*pan,s}
+ for(let j=i-1;j>=0;j--){
+  const p=frames[j+1],[a,b,m]=mounts[j]
+  frames[j]={x:p.x+p.s*a,y:p.y+p.s*b,s:p.s/m}
+ }
+ for(let j=i;j<mounts.length;j++){
+  const p=frames[j],[a,b,m]=mounts[j],size=p.s*m
+  frames[j+1]={x:p.x-size*a,y:p.y-size*b,s:size}
+ }
+ return frames
+}
+if(typeof module!=='undefined')module.exports={stops,locate,scaleLabel,mounts,project}
 const voyage=typeof document==='undefined'?null:(()=>{
  const c=$('#atlas').getContext('2d'),slider=$('#distance'),sail=$('#sail'),home=$('#return')
  let z=-2,dir=0,lastTime=0,scene=-1,returned=false
@@ -43,7 +72,7 @@ const voyage=typeof document==='undefined'?null:(()=>{
   glow(g,x,y,r*12,col+'55');glow(g,x,y,r*4,col);dot(g,x,y,r,'#fff4d9')
   mist(g,x,y,r*21,col+'aa',.035)
  }
- function terrain(g,city){
+ function terrain(g){
   const sky=g.createLinearGradient(0,-500,0,210)
   ;['#02071a','#143563','#846493','#ffbc86'].forEach((v,i)=>sky.addColorStop(i/3,v))
   g.fillStyle=sky;g.fillRect(-500,-500,1000,1000)
@@ -61,17 +90,49 @@ const voyage=typeof document==='undefined'?null:(()=>{
    }
    line(g,[...ridge,[500,500]],['#655075','#413964','#302452','#1c193c','#10132a','#070a17'][j],1,true)
   }
-  if(city){
-   for(let i=0;i<4800;i++){
-    const x=rand()*960-480,y=170+rand()*250+Math.cos(x/92)*50
-    if(Math.sin(x/56+y/40)+Math.cos(y/22)<-.35)continue
-    glow(g,x,y,rand()*5+1,i%7?'#ffac55bf':'#9fceff')
-   }
-   return
+ }
+ // The portrait is vector geometry at every scale. Its right iris lives at (0,0).
+ function portrait(g){
+  g.save();g.translate(-3,150)
+  const skin=g.createLinearGradient(-7,-8,10,6)
+  skin.addColorStop(0,'#e2a177');skin.addColorStop(.32,'#965750');skin.addColorStop(.73,'#322442');skin.addColorStop(1,'#080f23')
+  function oval(x,y,a,b,col){
+   g.beginPath();g.ellipse(x,y,a,b,0,0,tau);g.fillStyle=col;g.fill()
   }
-  line(g,[[-500,440],[-200,314],[-50,256],[55,260],[368,370],[500,500],[-500,500]],'#020510',1,true)
-  dot(g,0,151,10,'#030713')
-  line(g,[[-8,161],[8,161],[15,165],[20,211],[13,213],[10,184],[9,260],[3,260],[0,214],[-5,260],[-12,260],[-10,183],[-15,214],[-21,211],[-16,167]],'#030713',1,true)
+  oval(3,-1,9.3,11.4,'#090b1a')
+  oval(3,1,8.4,10.3,skin)
+  for(const x of [0,6]){
+   g.save();g.translate(x,0)
+   g.strokeStyle='#160e21';g.lineWidth=.43
+   g.beginPath();g.moveTo(-2.1,-1.22);g.quadraticCurveTo(-.5,-2.18,1.7,-1.25);g.stroke()
+   g.fillStyle='#e0c8b5'
+   g.beginPath();g.moveTo(-1.55,0);g.quadraticCurveTo(-.14,-1.34,1.55,.07);g.quadraticCurveTo(0,1.24,-1.55,0);g.fill()
+   g.lineWidth=.1;g.stroke()
+   if(x)dot(g,0,0,.52,'#092038')
+   g.restore()
+  }
+  line(g,[[3,0],[2.2,3.85],[3.7,4.12]],'#321c33',.22)
+  line(g,[[.5,6],[2.8,6.26],[5.3,6]],'#160e21',.24)
+  g.beginPath();g.moveTo(-6,0);g.bezierCurveTo(-4,-10,6,-4,11,-1);g.bezierCurveTo(12,-15,-8,-15,-6,0)
+  g.fillStyle='#0a0c1c';g.fill();g.restore()
+ }
+ function valley(g){
+  dot(g,0,0,499,'#061126')
+  for(let j=0;j<24;j++){
+   const angle=j*2.4,r=rand()*370
+   const x=Math.cos(angle)*r,y=Math.sin(angle)*r
+   glow(g,x,y,115,'#ca613428')
+   for(let k=0;k<180;k++){
+    const u=x+(rand()+rand()-1)*105,v=y+(rand()+rand()-1)*80
+    glow(g,u,v,rand()*6+1,k%7?'#ffae58ce':'#b5ecff')
+   }
+   line(g,[[72,108],[(72+x)*.5+17,(108+y)*.5-9],[x,y]],'#ffca8350',1.2)
+  }
+  for(let j=0;j<8;j++){
+   const pts=[]
+   for(let x=-520;x<=520;x+=4)pts.push([x,Math.sin(x*.009)*85+Math.sin(x*.027)*30-90+j*3])
+   line(g,pts,j===0?'#4793c8':'#061021',6)
+  }
  }
  function world(g){
   glow(g,0,0,466,'#148bff');dot(g,0,0,361,'#7edcff')
@@ -90,10 +151,25 @@ const voyage=typeof document==='undefined'?null:(()=>{
   const shade=g.createRadialGradient(-304,-200,50,-300,-180,639)
   ;['#bcffff55','#3767a10a','#02112dae','#010418f6'].forEach((v,i)=>shade.addColorStop(i/3,v))
   g.fillStyle=shade;g.fillRect(-360,-360,720,720)
-  for(const [x,y] of [[28,135],[19,158],[-34,224],[66,37],[174,-163],[215,-205],[116,-231]]){
-   for(let i=0;i<100;i++)glow(g,x+(rand()+rand()-1)*35,y+(rand()+rand()-1)*22,rand()*3,'#ffbd52')
-  }
   g.restore()
+ }
+ // Draw pinpoints at display resolution even when the globe fills the frame.
+ const lights=[]
+ for(const [x,y] of [[28,135],[19,158],[-34,224],[66,37],[174,-163],[215,-205],[116,-231]]){
+  for(let i=0;i<145;i++){
+   const u=x+(rand()+rand()-1)*35,v=y+(rand()+rand()-1)*22
+   if(Math.hypot(u-14,v-160)>14)lights.push([u,v,rand()**2])
+  }
+ }
+ function streetlights({x,y,s}){
+  if(s<.08)return
+  for(const [u,v,r] of lights){
+   const a=x+u*s,b=y+v*s
+   if(Math.abs(a)>505||Math.abs(b)>505)continue
+   const size=Math.min(3,(.25+1.2*r)*Math.sqrt(s))
+   c.fillStyle=r<.6?'#ffae5eaa':'#ffdda3'
+   c.fillRect(a,b,size,size)
+  }
  }
  function web(g,round){
   const nodes=Array.from({length:round?420:80},()=>[rand()*1040-520,rand()*1040-520])
@@ -119,13 +195,13 @@ const voyage=typeof document==='undefined'?null:(()=>{
   const el=document.createElement('canvas');el.width=el.height=resolution
   const g=el.getContext('2d');g.scale(resolution/1000,resolution/1000);g.translate(500,500)
   seed=912+i*55
-  if(i===0)g.drawImage($('#iris'),-500,-500)
-  if(i===1||i===2)terrain(g,i===2)
+  if(i===1)terrain(g)
+  if(i===2)valley(g)
   if(i===3)world(g)
   if(i===4){
-   g.save();g.translate(-262,57);g.scale(.24,.24);world(g);g.restore()
+
    glow(g,269,-57,60,'#dfedff88');dot(g,269,-57,31,'#dadbe2');dot(g,278,-53,28,'#34384c')
-   line(g,[[-166,37],[231,-48]],'#ffc678aa',2)
+   line(g,[[-217,47],[231,-48]],'#ffc678aa',2)
   }
   if(i===5){
    g.rotate(-.4);g.scale(1,.61)
@@ -134,23 +210,23 @@ const voyage=typeof document==='undefined'?null:(()=>{
     const a=j*2.4,x=r*Math.cos(a),y=r*Math.sin(a)
     g.save();g.translate(x,y);g.scale(1,1/.61)
     if(j===5){g.beginPath();g.ellipse(0,0,29,6,0,0,tau);g.strokeStyle='#efd093';g.stroke()}
-    beacon(g,0,0,[3,5,6,4,15,12,8,8][j],['#feb474','#ffd698','#46b7ff','#ff613d','#edb476','#ffd779','#61ecf0','#498dff'][j])
+    if(j!==2)beacon(g,0,0,[3,5,6,4,15,12,8,8][j],['#feb474','#ffd698','#46b7ff','#ff613d','#edb476','#ffd779','#61ecf0','#498dff'][j])
     g.restore()
    })
    g.scale(1,1/.61);beacon(g,0,0,24,'#ffa344')
   }
   if(i===6){
    for(let k=0;k<160;k++)beacon(g,rand()*960-480,rand()*960-480,rand()**5*3+.4,k%2?'#85bcff':'#ffac76')
-   beacon(g,-184,96,6,'#ffb85d');beacon(g,174,-82,5,'#ff5334')
+   beacon(g,174,-82,5,'#ff5334')
   }
   if(i===7||i===8){
-   for(let j=0;j<(i===7?1:36);j++){
+   for(let j=i===7?0:1;j<(i===7?1:36);j++){
     const r=i===7?1020:j<2?356:rand()*58+16
     g.save()
     if(i===8)g.translate(j<2?(j?195:-205):rand()*930-465,j<2?(j?-90:87):rand()*930-465)
     g.rotate(j?rand()*tau:-.47);g.scale(1,j?.36:.67)
     g.drawImage($('#spiral'),-r/2,-r/2,r,r)
-    if(i===7)beacon(g,194,119,5,'#ffbe44')
+
     g.restore()
    }
   }
@@ -161,6 +237,14 @@ const voyage=typeof document==='undefined'?null:(()=>{
    g.globalCompositeOperation='destination-in';g.fillStyle=mask
    g.fillRect(-500,-500,1000,1000)
   }
+  // Cut a permanent aperture in the parent at its child, never a timed dissolve.
+  if(i>=2){
+   const [x,y,m]=mounts[i-1]
+   g.globalCompositeOperation='destination-out'
+   const hole=g.createRadialGradient(x,y,205/m,x,y,390/m)
+   hole.addColorStop(0,'black');hole.addColorStop(1,'#0000')
+   dot(g,x,y,390/m,hole)
+  }
   layers.set(i,el)
   if(layers.size>4)layers.delete(layers.keys().next().value)
   return el
@@ -168,31 +252,34 @@ const voyage=typeof document==='undefined'?null:(()=>{
  const points=Array.from({length:525},()=>[rand()*tau,rand(),rand()**5])
  const back=['Here you are. For a moment, a small part of the universe has been looking back at itself.','There you are on the ridge. What will you carry down with you?','One of these lights belongs to someone waiting for you.','The oceans have colour again. Can you find southern Africa?','The distance between two worlds has shrunk to a single breath of light.','Among the travellers circling this star, look for a little blue one.','One warm point in this crowd is the Sun.','On the way home, a whole galaxy becomes a signpost.','Two spirals come into view. Ours is the one on the left.','Choose a filament. Follow it towards the glow of a gathering of galaxies.','Turn around. We’re going to find a single pair of eyes.']
  function render(){
-  const [i,f,k]=locate(z),u=f*f*(3-2*f)
+  const [i,f,k]=locate(z),frames=project(z)
   c.fillStyle='#030611';c.fillRect(0,0,1000,1000)
   c.save();c.translate(500,500)
   mist(c,0,0,530,'#18396699')
+  // Radial motion is a pure function of scale, including on the way back.
   for(const [a,b,s] of points){
-   const d=(b+20-z*.25)%1,r=d*680
+   const d=(b+20-(i+f)*.38)%1,r=760*d*d
    c.fillStyle='rgba(192,220,255,'+Math.sin(d*Math.PI)*.85+')'
    c.fillRect(r*Math.cos(a),r*Math.sin(a),s*2.8+.6,s*2.8+.6)
   }
-  for(const [j,alpha,scale] of [[i+1,u,3.4**(1-u)],[i,1-u,.24**u]]){
-   if(alpha<.002)continue
-   c.save();c.globalAlpha=alpha;c.rotate((j-i-u)*.18);c.scale(scale,scale)
-   c.drawImage(layer(j),-500,-500,1000,1000);c.restore()
-  }
-  if(inward && z<1){
-   const fade=clamp((1-z)/1.5)
-   c.globalAlpha=.7*Math.sin(fade*Math.PI)
-   c.globalCompositeOperation='lighter'
-   for(let n=0;n<95;n++){
-    const a=n*2.4,r=105+(n*83)%290
-    const x=r*Math.cos(a),y=r*Math.sin(a)
-    const nx=x*(1.22-fade*.4),ny=y*(1.22-fade*.4)
-    line(c,[[x,y],[nx+22,ny-14],[nx*1.3,ny*1.3]],'#86ddff',1.7)
-    glow(c,x,y,16,'#73cfff');dot(c,x,y,3,'#ffffff')
+  for(let j=end;j>=0;j--){
+   const {x,y,s}=frames[j]
+   if(s<.001||j>i+2)continue
+   if(j>0&&frames[j-1].s>5&&j!==1)continue
+   c.save();c.translate(x,y);c.scale(s,s)
+   if(j===1){
+    if(s<180)c.drawImage(layer(j),-500,-500,1000,1000)
+    // Keep body and ridge sharp while the iris recedes.
+    line(c,[[-500,440],[-200,314],[-50,256],[55,260],[368,370],[500,500],[-500,500]],'#020510',1,true)
+    line(c,[[-8,161],[8,161],[15,165],[20,211],[13,213],[10,184],[9,260],[3,260],[0,214],[-5,260],[-12,260],[-10,183],[-15,214],[-21,211],[-16,167]],'#030713',1,true)
+    portrait(c)
+   }else if(j===0){
+    c.drawImage($('#iris'),-500,-500,1000,1000)
+   }else{
+    c.drawImage(layer(j),-500,-500,1000,1000)
    }
+   c.restore()
+   if(j===3)streetlights(frames[j])
   }
   c.restore()
   if(k!==scene){
@@ -212,12 +299,13 @@ const voyage=typeof document==='undefined'?null:(()=>{
   sail.textContent=dir===1?'Pause':dir===-1?'Travel outward':z>=+slider.max?'Replay outward':z===-2?'Travel out':'Travel farther'
   home.textContent=dir<0?'Pause return':'Return home'
  }
- let inward=false
+ let inward=false,target=null
  function stop(){
-  if(dir){dir=0;render()}
+  target=null;if(dir){dir=0;render()}
  }
  function start(d){
   if(dir===d){stop();return}
+  target=null
   if(paused){paused=false;motion()}
   if(d===1&&z>=+slider.max)z=-2
   dir=d;inward=d<0;returned=false;lastTime=performance.now();render()
@@ -226,18 +314,29 @@ const voyage=typeof document==='undefined'?null:(()=>{
  sail.onclick=()=>start(1)
  home.onclick=()=>start(-1)
  function seek(next){
-  dir=0;inward=returned=false;z=next;render();ping(scene)
+  dir=0;target=null;inward=returned=false;z=next;render();ping(scene)
  }
  slider.oninput=()=>seek(+slider.value)
- $('#farther').onclick=()=>seek(stops.find(s=>s[0]>z)[0])
- $('#nearer').onclick=()=>seek([...stops].reverse().find(s=>s[0]<z)[0])
+ function step(d){
+  const [i,f]=locate(z)
+  const here=target!==null&&dir===d?target:i+f
+  const to=d>0?Math.min(end,Math.floor(here)+1):Math.max(0,Math.ceil(here)-1)
+  if(paused){seek(stops[to][0]);return}
+  target=to;dir=d;inward=d<0;returned=false;lastTime=performance.now();render()
+ }
+ $('#farther').onclick=()=>step(1)
+ $('#nearer').onclick=()=>step(-1)
  function tick(t){
   if(!dir)return
   const delta=Math.max(0,Math.min(t-lastTime,1200));lastTime=t
   const [i,f]=locate(z)
-  const position=Math.max(0,Math.min(end,i+f+dir*delta/(dir>0?5300:3400)))
+  const duration=(target!==null?1800:dir>0?5700:4100)*(i===0?1.55:1)
+  let position=Math.max(0,Math.min(end,i+f+dir*delta/duration))
+  if(target!==null&&dir*(position-target)>=0){
+   position=target;target=null;dir=0
+  }
   const a=Math.min(end-1,Math.floor(position)),v=position-a
-  z=position===end?+slider.max:stops[a][0]+v*(stops[a+1][0]-stops[a][0])
+  z=Number.isInteger(position)?stops[position][0]:stops[a][0]+v*(stops[a+1][0]-stops[a][0])
   if(position===end||position===0){
    returned=position===0;dir=0
    ;[0,7,12,16,24].forEach((n,j)=>tone(n,.42*j,.038,6))
