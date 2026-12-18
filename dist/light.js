@@ -276,7 +276,7 @@ function ping(n){
  lastPing=performance.now();tone(12+n,0,.052,1.3)
 }
 function music(){
- if(!sound||document.hidden||page===4)return
+ if(!sound||document.hidden||page===4||page===5)return
  const n=page===5?calendar.pitch():[0,5,7,-2,0,0,0][page],melody=[12,19,24,16,26,19,28,24]
  tone(n+melody[bar%8],0,.026,5)
  if(bar%4===0){tone(n-12,0,.055,10);tone(n+7,.4,.034,9)}
@@ -331,7 +331,7 @@ function show(i){
  $('#progress').textContent=[plate.hidden?'Prologue　 /　 Artistic sky':'Prologue　 /　 Sky survey','01　 /　 Perception','02　 /　 Wavelength','03　 /　 Time','04　 /　 Scale','05　 /　 Calendar','06　 /　 Meaning'][i]
  const heading=pages[i].querySelector('h1,h2')
  heading.tabIndex=-1;heading.focus({preventScroll:true});scrollTo(0,0)
- if(i===5)calendar.draw()
+ if(i===5)calendar.enter()
  else if(i===4)voyage.enter()
  else if(i===3){controls();clock()}
  else [0,7,12,16].forEach((n,j)=>tone(n+i,.35*j))

@@ -84,7 +84,7 @@ const {eras,atBeat,beatAt,cosmicDate,perSecond}=require('./dist/calendar')
 assert.equal(cosmicDate(atBeat(0)),'1 Jan · 00:00:00')
 assert.equal(cosmicDate(perSecond),'31 Dec · 23:59:59.000')
 assert.equal(cosmicDate(0),'31 Dec · 24:00:00')
-for(let j=0;j<=1000;j++){
+for(let j=0;j<=1500;j++){
  const t=j/100
  assert(Math.abs(beatAt(atBeat(t))-t)<1e-8)
  if(j)assert(atBeat(t)<atBeat(t-.01))
@@ -92,3 +92,13 @@ for(let j=0;j<=1000;j++){
 eras.forEach(([age],j)=>assert.equal(atBeat(j),age))
 new (require('node:vm').Script)(js+'\n'+fs.readFileSync('dist/calendar.js','utf8'))
 console.log('Calendar landmarks, time windows and reversibility passed')
+assert.equal(eras.length,16)
+assert.equal((48/perSecond).toFixed(3),'0.110')
+assert.equal((80/perSecond).toFixed(3),'0.183')
+assert(html.includes('class="go nextYear" data-page="5"'))
+assert(moving.includes("'Pillars of Creation'"))
+for(let n=0;n<4;n++){
+ const bytes=fs.readFileSync('dist/sky'+n+'.webp')
+ assert.equal(bytes.subarray(8,12).toString(),'WEBP')
+}
+console.log('Illustrations, lifetime pulse and chapter links passed')

@@ -132,3 +132,24 @@ section:has(.race){align-items:start}
 #epoch{max-height:35svh;object-fit:contain}
 }
 @media(max-width:350px){.race .ends:first-of-type{grid-template-columns:1fr}#audio{font-size:12px;padding-inline:6px}}
+.nextYear{margin-top:10px;width:100%}
+#calendar .instrument{max-width:min(100%,78svh)}
+.film{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#05081a}
+#epoch{max-height:none;aspect-ratio:4/3;cursor:ew-resize;touch-action:pan-y}
+#sceneNo{position:absolute;top:12px;left:12px;border-radius:20px;padding:5px 10px;font:12px monospace;letter-spacing:1px;color:#fff6dc;background:#020716b5;pointer-events:none}
+#lost{position:absolute;inset:40% 10%;text-align:center;color:white}
+#calendar #date{font-size:clamp(15px,2vw,21px)}
+#headline{margin:9px 0 14px;font-size:clamp(34px,4vw,58px)}
+#calendar #story{margin:12px 0 16px;min-height:5em;line-height:1.42;font-size:clamp(17px,1.45vw,21px)}
+#calendar .pilot{margin-top:0}
+#calendar .pilot button{padding:8px}
+#calendar .pilot button:disabled{opacity:.5}
+#yearTrack,#lifeLine{height:5px;margin-top:10px;background:#263447;border-radius:8px;overflow:hidden}
+#yearTrack i,#lifeLine i{display:block;height:100%;background:#ffd28a}
+#life{border-block:1px solid #34445e;padding:14px 0;margin:15px 0}
+#lifeLine i{margin-left:auto;background:#86edec}
+#life input{width:72px;font:18px monospace;background:#101e32;border:1px solid #48607e;border-radius:7px;color:white;padding:8px}
+#life output{margin-left:auto;font-size:16px}
+#blink{margin-top:12px}#felt{font-size:14px;color:#9ae5f2;margin-left:10px}
+#life.pulse{background:#175166}
+@media(max-width:800px){#calendar .instrument{max-width:540px}#calendar #story{min-height:0}#calendar .field-actions button{padding:7px 4px}#calendar .pilot{gap:5px}#calendar .ends label{margin:0}#calendar #date{letter-spacing:-.3px}#calendar .instrument input{height:38px}#calendar .instrument{margin-bottom:12px}}

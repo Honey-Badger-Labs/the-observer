@@ -29,3 +29,7 @@ The first instalment adds a logarithmic journey from the iris to the observable 
 ## Cosmic Calendar and the Invisible Universe
 
 The private preview includes reversible time, four linear time windows, an optional layered score and a simulated dust experiment alongside the telescope comparison. Check the two fastest light settings with large Android fonts, measure frame times and listen on phone speakers before tuning further. For the next wavelength comparison, match stars across registered observations and retain instrument credits.
+
+## The calendar finale
+
+Scale leads into sixteen animated illustrations with an optional lifetime pulse. Preserve the explicit distinction between observation and illustration. Keep first-entry playback sensitive to reduced motion. Test the full route from the horizon to the journal at 390 px and verify the Sun and Pillars labels separately. Next, evaluate on-device frame pacing and the readability of captions before adding further scenes.

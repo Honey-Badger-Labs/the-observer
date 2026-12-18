@@ -7,10 +7,10 @@ const stops=[
  [8.585,'The Moon','Even from our nearest neighbour, every border we ever drew has vanished.',-2],
  [12.95,'The Solar System','The Sun holds this family together. From here the oceans fit inside a point of light.',5],
  [16.605,'Nearby stars','Leave a message in a sunbeam. A child born today could walk and talk before it reached Proxima.',7],
- [20.976,'The Milky Way','Look for the little amber spark along a spiral arm. Imagine trying to find your window now.',0],
+ [20.976,'The Milky Way','The Pillars of Creation are about 6,500 light-years from the Sun. Both fit on this small stretch of the Milky Way.',0],
  [22.976,'The Local Group','Our entire galaxy has become one island of light. Andromeda is another.',-5],
  [25,'The cosmic web','The bright knots are gatherings of galaxies. Between them lie immense, quiet voids.',-2],
- [26.9446,'Our horizon','This circle belongs to us. An observer in another galaxy would draw a different one. Shall we go home?',0]
+ [26.9446,'Our horizon','You’ve reached the edge of our view. Now fit everything you’ve seen into a single year. When do you think Earth appears?',0]
 ]
 function locate(z){
  let i=0
@@ -187,7 +187,7 @@ const voyage=typeof document==='undefined'?null:(()=>{
   c.save();c.globalAlpha=opacity;c.font='500 39px system-ui';c.textAlign='center'
   for(const [u,v,name] of annotations[k]){
    const a=x+u*s,b=y+v*s,w=c.measureText(name).width+26
-   const tx=Math.min(380-w/2,Math.max(-380+w/2,a)),ty=b+(b>120?-108:b>0?112:-115)
+   const tx=Math.min(380-w/2,Math.max(-380+w/2,a)),ty=k===7?b+(name==='Sun'?126:-126):b+(b>120?-108:b>0?112:-115)
    line(c,[[a,b],[tx,ty]],'#ffdb9d',2)
    dot(c,a,b,6,'#ffe4ad')
    c.fillStyle='#040818e6';c.fillRect(tx-w/2,ty-30,w,57)
@@ -296,6 +296,7 @@ const voyage=typeof document==='undefined'?null:(()=>{
   annotations[3][0]=[...t.links[2].slice(0,2),'Home']
   annotations[4][1]=[...t.moon,'Moon']
   annotations[7][0]=[t.links[6][0]-184/30,t.links[6][1]+96/30,'Sun']
+  annotations[7][1]=[...orbit(179,.71+t.gal,-.47,.67),'Pillars of Creation']
   c.fillStyle='#030611';c.fillRect(0,0,1000,1000)
   c.save();c.translate(500,500)
   mist(c,0,0,530,'#18396699')
@@ -337,6 +338,10 @@ const voyage=typeof document==='undefined'?null:(()=>{
    c.restore()
    if(j===3){c.globalAlpha=exposure;streetlights(frames[j],t);c.globalAlpha=1}
   }
+  if(k===7){
+   const [u,v]=annotations[7][1],g=frames[7]
+   glow(c,g.x+u*g.s,g.y+v*g.s,24*g.s,'#ff9977')
+  }
   labels(k,frames[k])
   c.restore()
   const note=Math.floor(t.p*4)
@@ -349,6 +354,8 @@ const voyage=typeof document==='undefined'?null:(()=>{
   }
   if(k!==scene){
    scene=k
+   $('.nextYear').textContent=k===end?'Play the Cosmic Calendar →':'Next · Cosmic Calendar →'
+   $('#sail').classList.toggle('go',k!==end)
    $('#stage').textContent='Illustration　 /　 '+String(k+1).padStart(2,'0')+' of 11'
    $('#place').textContent=stops[k][1]
    if(dir)tone(stops[k][3]+(dir>0?19:12),0,.045,3)
