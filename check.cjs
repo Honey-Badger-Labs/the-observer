@@ -102,3 +102,12 @@ for(let n=0;n<4;n++){
  assert.equal(bytes.subarray(8,12).toString(),'WEBP')
 }
 console.log('Illustrations, lifetime pulse and chapter links passed')
+const chapters=html.split('<section').slice(1).map(s=>s.split('</section>')[0])
+const bubbles=chapters[0].split('class="chapterBubbles"')[1].split('</nav>')[0]
+assert.deepEqual([...bubbles.matchAll(/data-page="(\d+)"/g)].map(m=>+m[1]),[1,2,3,4,5,6])
+for(let i=1;i<=4;i++){
+ const [controls,below]=chapters[i].split('Next · ')
+ assert(controls.includes('data-page="'+(i+1)+'"'))
+ assert(below.includes('data-page="'+(i+1)+'"'))
+}
+console.log('Six shortcuts and both forward routes for chapters 1–4 passed')

@@ -14,7 +14,15 @@
 <div><small>First light　 /　 An interactive journey</small>
 <h1>The Observer</h1>
 <p>How much of the universe fits inside an eye?</p>
-<button class="go" data-page="1">Begin the journey</button> <button class="shortcut" data-page="4">Explore cosmic scale ↗</button> <button class="shortcut" data-page="5">Cosmic Calendar ↗</button></div>
+<button class="go" data-page="1">Begin the journey</button>
+<nav class="chapterBubbles" aria-label="Jump to a chapter">
+<button data-page="1">Hubble Deep Field ↗</button>
+<button data-page="2">Pillars of Creation ↗</button>
+<button data-page="3">Light travel time ↗</button>
+<button data-page="4">Cosmic scale ↗</button>
+<button data-page="5">Cosmic Calendar ↗</button>
+<button data-page="6">Your journal ↗</button>
+</nav></div>
 </section>
 <section hidden>
 <div class="instrument"><div id="field">
@@ -25,6 +33,7 @@
 <label for="exposure" id="collect">Collect more light</label><input type="range" id="exposure" min="0" max="100" value="0">
 <div class="field-actions"><button class="go" id="dive" hidden>Zoom into the circle</button><button id="zoom">Magnify 3×</button><button id="switch">Simulated sky</button></div>
 <output id="count"></output>
+<button class="go nextChapter" data-page="2">Next · Look through dust →</button>
 </div>
 <div><small id="fieldtype">01　 /　 Hubble · December 1995</small>
 <h2>Is it empty?</h2>
@@ -43,7 +52,8 @@
 <div id="observations" hidden><img id="nasa" alt="Visible light from Hubble, dark columns of dust" referrerpolicy="no-referrer"><div class="clip"><img id="webb" alt="Near-infrared light from Webb, revealing stars through the dust" referrerpolicy="no-referrer"></div></div>
 <div class="line"></div></div>
 <input aria-label="Reveal Webb from the right" id="compare" type="range" value="50">
-<div class="ends"><button id="visible">Hubble</button><button id="infra">Webb</button></div></div>
+<div class="ends"><button id="visible">Hubble</button><button id="infra">Webb</button></div>
+<button class="go nextChapter" data-page="3">Next · Follow light →</button></div>
 <div><small id="kind">02　 /　 Illustrative dust model</small>
 <h2>The same sky, <br>another light.</h2>
 <p>Find the tip of the tallest pillar. Slide the dividing line. Which points of light disappear?</p>
@@ -65,6 +75,7 @@
 <div class="ends"><output id="elapsed">0.00 s</output><span id="rate">Real time · 1×</span></div>
 <div class="ends"><button class="go" id="launch">Send light</button><button id="reset">Reset</button><button id="skip">Next milestone</button></div>
 <div class="rates"><button data-rate="1" aria-pressed="true">Real time</button><button data-rate="60">1 min/s</button><button data-rate="14400">4 hr/s</button><button data-rate="31557600">1 yr/s</button><button data-rate="31557600000">1,000 yr/s</button></div>
+<button class="go nextChapter" data-page="4">Next · Explore scale →</button>
 </div>
 <div><small>03　 /　 Light travel time</small><h2>There and back.</h2>
 <p id="thought" role="status">Imagine a perfect mirror at each end. Watch the Moon’s flash come back. How far has sunlight got?</p>
@@ -92,7 +103,7 @@
 <details><summary>About the scale &amp; score</summary><p>The slider sets the camera and all motion together. Clouds, orbits, the Voyager signal and galactic rotation use different illustrative speeds. These are imagined observations with no shared historical date. Each step of one power of ten multiplies the scale by ten. The readout gives a sense of size. The Sun and Pillars of Creation markers show a schematic neighbourhood within the Milky Way. The illustrations compress distances and enlarge small objects for visibility. They are imagined views, with a Southern African landscape, stylised orbits and a simulated cosmic web. The outer circle marks what we can observe from here. Space may continue beyond it.</p>
 <p>Switch sound on for the score. Use the arrow buttons to step between scenes. The slider stops automatic travel.</p>
 <a href="https://science.nasa.gov/image-detail/the-cosmic-web-artists-impression/" target="_blank" rel="noopener">NASA · Cosmic web</a> · <a href="https://kids.esa.int/the_universe/" target="_blank" rel="noopener">ESA · Observable universe</a></details>
-<button data-page="3">Back to light</button></div>
+<button data-page="3">Back to light</button> <button class="go" data-page="5">Cosmic Calendar →</button></div>
 </section>
 <section hidden id="calendar">
 <div class="instrument">
