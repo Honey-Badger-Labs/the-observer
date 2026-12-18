@@ -22,3 +22,9 @@ The scale slider stores log10 of a representative length in metres, from a centi
 [Voyager 1](https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/) is fixed at its November 2026 one-light-day milestone, 86,400 light-seconds. An instant reply returns after 172,800 seconds. The animation at four hours per second therefore takes twelve seconds for a complete exchange. This is a snapshot, not telemetry.
 
 In Explore cosmic scale the camera, clouds, orbits, Voyager signal and spiral rotation share a reversible playhead. Their rates change independently for legibility. The sequence illustrates motion across scales and cannot be read as a historical reconstruction or a live sky map.
+
+## Cosmic Calendar
+
+The 365-day model divides 13.8 billion years by 31,536,000 seconds. Playback uses distinct intervals between narrative milestones. The first star and spiral galaxy dates are illustrative. See [NASA on early light](https://science.nasa.gov/mission/webb/early-universe/), [the formation of Earth](https://science.nasa.gov/astrobiology/learning-resources/alp/how-did-life-first-emerge-on-earth/), [early life](https://cneos.jpl.nasa.gov/about/life_on_earth.html), [the impact](https://science.nasa.gov/earth/earth-observatory/sediment-swirls-off-the-yucatan-149114/) and [Smithsonian on human origins](https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens).
+
+The dust experiment uses a fixed synthetic field and a qualitative attenuation curve. See [Webb near-infrared observations](https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/).

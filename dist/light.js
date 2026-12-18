@@ -184,7 +184,9 @@ function clock(){
   c.font='500 33px system-ui';c.fillStyle='#fff3dc';c.textAlign='left';c.fillText(name,42,y-48)
   c.textAlign='right';c.fillStyle=f===1?'#91f9da':'#c9d8ec';c.font='28px system-ui';c.fillText(label+' one way',967,y-48)
   c.font='26px monospace';c.textAlign='center';c.fillStyle=col
-  c.fillText((fast?'↔':back?'←':'→')+' '+cycles.toLocaleString('en')+' round trip'+(cycles===1?'':'s'),500,y+40)
+  c.fillText(fast?'↔':back?'←':'→',150,y+40)
+  c.textAlign='right';c.fillText(cycles.toLocaleString('en'),578,y+40)
+  c.textAlign='left';c.fillText(cycles===1?'round trip':'round trips',598,y+40)
   c.fillStyle='#39465f';c.fillRect(82,y-2,836,4)
   const tail=back?Math.min(918,x+165):Math.max(82,x-165)
   const beam=c.createLinearGradient(tail,y,x,y)
@@ -275,9 +277,10 @@ function ping(n){
 }
 function music(){
  if(!sound||document.hidden||page===4)return
- const n=[0,5,7,-2,0,0][page],melody=[12,19,24,16,26,19,28,24]
+ const n=page===5?calendar.pitch():[0,5,7,-2,0,0,0][page],melody=[12,19,24,16,26,19,28,24]
  tone(n+melody[bar%8],0,.026,5)
  if(bar%4===0){tone(n-12,0,.055,10);tone(n+7,.4,.034,9)}
+ if(bar%3===0){tone(n-17,0,.042,8);tone(n-5,.1,.018,7)}
  bar++
 }
 setInterval(music,1700)
@@ -288,11 +291,11 @@ $('#audio').onclick=async()=>{
   else await ac.resume()
   sound=ac.state==='running'
   $('#audio').setAttribute('aria-pressed',sound)
-  $('#audio').textContent=sound?'Sound on':'Sound off'
-  if(sound){tone(-9,0,.08,.5);tone(-10,.26,.065,.5);music()}
+  $('#audio').textContent=sound?'♪ Sound on':'♪ Sound off'
+  if(sound){tone(7,0,.12,.7);tone(14,.22,.1,.9);music()}
  }catch{$('#audio').textContent='Audio unavailable'}
 }
-document.onvisibilitychange=()=>{if(document.hidden){if(page===4)voyage.stop();halt();stopFlight()};if(sound)document.hidden?ac.suspend():ac.resume()}
+document.onvisibilitychange=()=>{if(document.hidden){if(page===4)voyage.stop();if(page===5)calendar.stop();halt();stopFlight()};if(sound)document.hidden?ac.suspend():ac.resume()}
 let animationId
 function frame(t){
  const delta=Math.min(t-prev,60)
@@ -306,7 +309,8 @@ function frame(t){
   }
   if(page===3&&running)tickFlight()
   if(page===4)voyage.tick(t)
-  if(page===5)$('#iris').style.transform='scale('+(1+.018*Math.sin(age*.001))+')'
+  if(page===5)calendar.tick(t)
+  if(page===6)$('#iris').style.transform='scale('+(1+.018*Math.sin(age*.001))+')'
  }
  if(!paused)animationId=requestAnimationFrame(frame)
 }
@@ -316,18 +320,19 @@ function motion(){
  document.body.classList.toggle('still',paused)
  if(!paused)animationId=requestAnimationFrame(frame)
 }
-$('#motion').onclick=()=>{paused=!paused;if(paused){if(page===4)voyage.stop();halt();stopFlight()};motion()};motion()
+$('#motion').onclick=()=>{paused=!paused;if(paused){if(page===4)voyage.stop();if(page===5)calendar.stop();halt();stopFlight()};motion()};motion()
 const dialog=$('dialog')
-$('#index').onclick=()=>{if(page===4)voyage.stop();halt();stopFlight();dialog.showModal()}
+$('#index').onclick=()=>{if(page===4)voyage.stop();if(page===5)calendar.stop();halt();stopFlight();dialog.showModal()}
 $('#close').onclick=()=>dialog.close()
 function show(i){
  dialog.close()
- if(page===4)voyage.stop();halt();stopFlight();page=i
+ if(page===4)voyage.stop();if(page===5)calendar.stop();halt();stopFlight();page=i
  pages.forEach((s,j)=>s.hidden=i!==j)
- $('#progress').textContent=[plate.hidden?'Prologue　 /　 Artistic sky':'Prologue　 /　 Sky survey','01　 /　 Perception','02　 /　 Wavelength','03　 /　 Time','04　 /　 Scale','05　 /　 Meaning'][i]
+ $('#progress').textContent=[plate.hidden?'Prologue　 /　 Artistic sky':'Prologue　 /　 Sky survey','01　 /　 Perception','02　 /　 Wavelength','03　 /　 Time','04　 /　 Scale','05　 /　 Calendar','06　 /　 Meaning'][i]
  const heading=pages[i].querySelector('h1,h2')
  heading.tabIndex=-1;heading.focus({preventScroll:true});scrollTo(0,0)
- if(i===4)voyage.enter()
+ if(i===5)calendar.draw()
+ else if(i===4)voyage.enter()
  else if(i===3){controls();clock()}
  else [0,7,12,16].forEach((n,j)=>tone(n+i,.35*j))
 }

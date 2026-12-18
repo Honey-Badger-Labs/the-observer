@@ -108,3 +108,27 @@ h1:focus,h2:focus{outline:none}.still section{animation:none}#pair #webb{left:-1
 @media(max-width:480px){#power{display:none}#spanSize{font-size:13px}}
 
 #atlas{touch-action:pan-y;cursor:ew-resize}#ruler{pointer-events:none}
+#calendar{align-items:start}
+#epoch{border-radius:18px;background:#05091a}
+#date,#ago{letter-spacing:0;color:#ffdb9f;font:15px monospace}
+#headline{font-size:clamp(34px,4.6vw,64px)}
+#windows{margin-top:8px}
+#windows button{font-size:13px;padding-inline:6px}
+#windows [aria-pressed=true],#audio[aria-pressed=true]{background:#addff2;color:#08132a}
+#story{min-height:5em}
+#calendar details,#invisible{margin-bottom:18px}
+.race .ends:first-of-type{display:grid;grid-template-columns:1fr auto;min-height:44px;font-variant-numeric:tabular-nums}
+#elapsed,#remaining{letter-spacing:0;font-variant-numeric:tabular-nums}
+#thought{min-height:4.7em}
+#remaining{min-height:3.2em}
+section:has(.race){align-items:start}
+@media(max-width:480px){
+#elapsed{font-size:14px}#rate{font-size:12px}
+#remaining{min-height:4.7em}
+#thought{min-height:6.2em}
+#calendar .instrument{margin-bottom:8px}
+#headline{margin:8px 0}
+#story{margin:8px 0}
+#epoch{max-height:35svh;object-fit:contain}
+}
+@media(max-width:350px){.race .ends:first-of-type{grid-template-columns:1fr}#audio{font-size:12px;padding-inline:6px}}

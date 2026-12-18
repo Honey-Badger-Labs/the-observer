@@ -4,8 +4,8 @@ new (require('node:vm').Script)(js)
 const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1])
 assert.equal(new Set(ids).size,ids.length)
 for(const [,id] of js.matchAll(/\$\('#([\w-]+)'\)/g))assert(ids.includes(id),id)
-assert.equal(html.match(/<section[ >]/g).length,6)
-for(let i=0;i<6;i++)assert(html.includes('data-page="'+i+'"'))
+assert.equal(html.match(/<section[ >]/g).length,7)
+for(let i=0;i<7;i++)assert(html.includes('data-page="'+i+'"'))
 assert(!js.includes('fetch('))
 assert(js.includes('localStorage.removeItem'))
 assert(html.includes('no-referrer'))
@@ -80,3 +80,15 @@ for(let i=0;i<stops.length-1;i++){
  }
 }
 console.log('Monotonic zoom and scene retention checks passed')
+const {eras,atBeat,beatAt,cosmicDate,perSecond}=require('./dist/calendar')
+assert.equal(cosmicDate(atBeat(0)),'1 Jan · 00:00:00')
+assert.equal(cosmicDate(perSecond),'31 Dec · 23:59:59.000')
+assert.equal(cosmicDate(0),'31 Dec · 24:00:00')
+for(let j=0;j<=1000;j++){
+ const t=j/100
+ assert(Math.abs(beatAt(atBeat(t))-t)<1e-8)
+ if(j)assert(atBeat(t)<atBeat(t-.01))
+}
+eras.forEach(([age],j)=>assert.equal(atBeat(j),age))
+new (require('node:vm').Script)(js+'\n'+fs.readFileSync('dist/calendar.js','utf8'))
+console.log('Calendar landmarks, time windows and reversibility passed')

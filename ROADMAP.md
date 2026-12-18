@@ -25,3 +25,7 @@ Propose one observable change per PR. Include primary evidence, uncertainty, med
 ## Beyond Human Perception
 
 The first instalment adds a logarithmic journey from the iris to the observable horizon and a separately written return. Next, prototype a cosmic calendar using the same transport controls. Future experiments could compare wavelengths and physical models. Keep data provenance visible, preserve the low-motion path and separate conceptual imagery from observations.
+
+## Cosmic Calendar and the Invisible Universe
+
+The private preview includes reversible time, four linear time windows, an optional layered score and a simulated dust experiment alongside the telescope comparison. Check the two fastest light settings with large Android fonts, measure frame times and listen on phone speakers before tuning further. For the next wavelength comparison, match stars across registered observations and retain instrument credits.
