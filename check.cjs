@@ -42,7 +42,7 @@ for(const ids of [['field','exposure','dive','switch','question'],['pair','compa
  const order=ids.map(id=>html.indexOf(id==='data-rate'?id:'id="'+id+'"'))
  assert(order.every((n,i)=>n>=0&&(!i||n>order[i-1])),ids.join(' → '))
 }
-const {mounts,project}=require('./dist/voyage')
+const {mounts,project,skyAt}=require('./dist/voyage')
 for(let i=0;i<stops.length;i++){
  const z=stops[i][0],frame=project(z)[i]
  assert(Math.hypot(frame.x,frame.y)<1e-8&&Math.abs(frame.s-1)<1e-8)
@@ -53,7 +53,14 @@ for(let i=0;i<stops.length;i++){
 }
 for(let n=0;n<=600;n++){
  const z=-2+28.9446*n/600,frames=project(z)
- mounts.forEach(([x,y,m],i)=>{
+ const state=skyAt(z)
+ if(z>=7&&z<=17){
+  const earth=frames[3],sun=frames[5],[x,y]=state.planets[2]
+  assert(Math.hypot(earth.x-sun.x-x*sun.s,earth.y-sun.y-y*sun.s)<1e-7*Math.max(1,sun.s))
+ }
+ project(26.9446)
+ assert.deepEqual(project(z),frames)
+ state.links.forEach(([x,y,m],i)=>{
   const p=frames[i+1],q=frames[i]
   assert(Math.hypot(q.x-p.x-p.s*x,q.y-p.y-p.s*y)<1e-8*Math.max(1,p.s))
   assert(Math.abs(p.s/q.s-m)<1e-7)

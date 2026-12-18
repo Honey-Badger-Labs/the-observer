@@ -106,3 +106,5 @@ h1:focus,h2:focus{outline:none}.still section{animation:none}#pair #webb{left:-1
 @media(max-width:400px){.race .rates{grid-template-columns:repeat(3,1fr)}}
 #spanSize{text-transform:none;letter-spacing:0;color:#ffe1ab}
 @media(max-width:480px){#power{display:none}#spanSize{font-size:13px}}
+
+#atlas{touch-action:pan-y;cursor:ew-resize}#ruler{pointer-events:none}

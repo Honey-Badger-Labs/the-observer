@@ -274,8 +274,8 @@ function ping(n){
  lastPing=performance.now();tone(12+n,0,.052,1.3)
 }
 function music(){
- if(!sound||document.hidden)return
- const n=page===4?voyage.key():[0,5,7,-2,0,0][page],melody=[12,19,24,16,26,19,28,24]
+ if(!sound||document.hidden||page===4)return
+ const n=[0,5,7,-2,0,0][page],melody=[12,19,24,16,26,19,28,24]
  tone(n+melody[bar%8],0,.026,5)
  if(bar%4===0){tone(n-12,0,.055,10);tone(n+7,.4,.034,9)}
  bar++
