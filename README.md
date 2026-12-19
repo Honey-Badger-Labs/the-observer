@@ -1,6 +1,6 @@
 # The Observer · First Light
 
-[Open the owner preview](https://the-observer.peppylace32.chatgpt.site/) · [Tomorrow Gazette](https://honey-badger-labs.github.io/)
+[Open The Observer](https://honey-badger-labs.github.io/the-observer/) · [Arcade](https://honey-badger-labs.github.io/tg-arcade/) · [Tomorrow Gazette](https://honey-badger-labs.github.io/)
 
 How much of the universe fits inside an eye? Zoom from a photographic sky survey into Hubble Deep Field North, move to two observations of a single nebula, then trace the age of the light and record what changed for you.
 
