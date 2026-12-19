@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030711">
+<title>The Observer · First Light</title>
+<link rel="stylesheet" href="style.css">
+<canvas id="night" aria-hidden="true"></canvas>
+<header><a href="https://honey-badger-labs.github.io/">Tomorrow Gazette</a><nav>
+<button id="audio" aria-pressed="false">♪ Sound off</button><button id="index">Chapters</button></nav></header>
+<main>
+<section class="intro">
+<div class="sky" id="cosmos"><canvas id="spiral" width="1100" height="1100" aria-label="A stylised galaxy with a luminous core"></canvas><img hidden id="plate" alt="Archival red survey photograph centred on the Hubble Deep Field North" referrerpolicy="no-referrer"></div>
+<div><small>First light　 /　 An interactive journey</small>
+<h1>The Observer</h1>
+<p>How much of the universe fits inside an eye?</p>
+<button class="go" data-page="1">Begin the journey</button>
+<nav class="chapterBubbles" aria-label="Jump to a chapter">
+<button data-page="1">Hubble Deep Field ↗</button>
+<button data-page="2">Pillars of Creation ↗</button>
+<button data-page="3">Light travel time ↗</button>
+<button data-page="4">Cosmic scale ↗</button>
+<button data-page="5">Cosmic Calendar ↗</button>
+<button data-page="6">Your journal ↗</button>
+</nav></div>
+</section>
+<section hidden>
+<div class="instrument"><div id="field">
+<canvas width="900" height="900" id="lens" aria-label="An imagined field of stars"></canvas>
+<img hidden id="deep" referrerpolicy="no-referrer" alt="Hubble Deep Field North, a mosaic filled with distant galaxies of different colours and shapes">
+<img hidden id="survey" alt="Digitized Sky Survey, with Hubble’s target circled" referrerpolicy="no-referrer">
+<div id="reticle"></div></div>
+<label for="exposure" id="collect">Collect more light</label><input type="range" id="exposure" min="0" max="100" value="0">
+<div class="field-actions"><button class="go" id="dive" hidden>Zoom into the circle</button><button id="zoom">Magnify 3×</button><button id="switch">Simulated sky</button></div>
+<output id="count"></output>
+<button class="go nextChapter" data-page="2">Next · Look through dust →</button>
+</div>
+<div><small id="fieldtype">01　 /　 Hubble · December 1995</small>
+<h2>Is it empty?</h2>
+<p id="question">Vera　“Hold a pin at arm’s length. That tiny head could hide the patch of sky Hubble watched for ten days. How many galaxies do you think it found?”</p>
+<p id="reveal" class="fine"></p>
+<details><summary>How Hubble made this image</summary>
+<p>The opening photograph is a one-degree cutout from the Digitized Sky Survey 2 red plates (STScI, via CDS HiPS2FITS). The circle marks the approximate size of the <a href="https://www.stsci.edu/ftp/science/hdf/project/field.html" target="_blank" rel="noopener">original target</a>. The zoom dissolves between separate observations with different orientations.</p>
+<p>Hubble combined 342 exposures through different filters. The slider changes brightness on the finished mosaic. It cannot replay the individual exposures. The stepped edge is the camera footprint.</p>
+<p>Image by R. Williams (STScI), the Hubble Deep Field Team and NASA/ESA. <a href="https://science.nasa.gov/image-detail/full-wfpc2-mosaic-full-resolution/" target="_blank" rel="noopener">Original Deep Field</a></p>
+<p>The later <a href="https://science.nasa.gov/image-detail/hubble-sees-galaxies-galore/" target="_blank" rel="noopener">Ultra Deep Field</a> shows about 10,000 galaxies in another patch. <a href="https://science.nasa.gov/universe/galaxies/" target="_blank" rel="noopener">Galaxies vary enormously</a> in star count.</p></details>
+<button data-page="0">Back</button> <button class="go" data-page="2">Look through dust</button></div>
+</section>
+<section hidden>
+<div class="instrument"><div id="pair" style="--x:50%">
+<canvas id="dust" width="620" height="620"></canvas>
+<div id="observations" hidden><img id="nasa" alt="Visible light from Hubble, dark columns of dust" referrerpolicy="no-referrer"><div class="clip"><img id="webb" alt="Near-infrared light from Webb, revealing stars through the dust" referrerpolicy="no-referrer"></div></div>
+<div class="line"></div></div>
+<input aria-label="Reveal Webb from the right" id="compare" type="range" value="50">
+<div class="ends"><button id="visible">Hubble</button><button id="infra">Webb</button></div>
+<button class="go nextChapter" data-page="3">Next · Follow light →</button></div>
+<div><small id="kind">02　 /　 Illustrative dust model</small>
+<h2>The same sky, <br>another light.</h2>
+<p>Find the tip of the tallest pillar. Slide the dividing line. Which points of light disappear?</p>
+<p id="caption">While the telescope image loads, this drawing shows how dust can obscure stars.</p>
+<details id="invisible"><summary>The Invisible Universe · Try a dust experiment</summary>
+<p>Move from visible light towards infrared. Watch the stars behind the dust emerge. The simulated cloud stays in place.</p>
+<canvas id="bands" width="700" height="300" aria-label="Simulated starlight behind a dust lane"></canvas>
+<input type="range" id="band" min="0" max="100" value="0" aria-label="From visible to near infrared">
+<div class="ends"><span>Visible</span><span>Near infrared</span></div>
+<p class="fine">Illustration only. The brightness change shows how longer wavelengths can pass through more dust. The telescope views above are separate observations.</p></details>
+<details><summary>Observation notes &amp; credits</summary><p>Two processed views of the Pillars of Creation in the Eagle Nebula, roughly 6,500 light-years away. The divide switches images, not a continuous spectrum. The colours represent selected filters. The two frames have different sky coverage at the corners.</p>
+<p>NASA, ESA, CSA, STScI, Hubble Heritage Project. Image processing by Joseph DePasquale, Anton Koekemoer and Alyssa Pagan (STScI).</p>
+<a target="_blank" rel="noopener noreferrer" href="https://science.nasa.gov/asset/webb/pillars-of-creation-hubble-and-webb-images-side-by-side/">NASA image and filter details</a></details>
+<button data-page="1">Back</button> <button class="go" data-page="3">Follow the light</button></div>
+</section>
+<section hidden>
+<div class="race">
+<canvas id="clock" width="1000" height="780" aria-label="Five pulses bouncing between Earth and their sources on separate distance scales"></canvas>
+<div class="ends"><output id="elapsed">0.00 s</output><span id="rate">Real time · 1×</span></div>
+<div class="ends"><button class="go" id="launch">Send light</button><button id="reset">Reset</button><button id="skip">Next milestone</button></div>
+<div class="rates"><button data-rate="1" aria-pressed="true">Real time</button><button data-rate="60">1 min/s</button><button data-rate="14400">4 hr/s</button><button data-rate="31557600">1 yr/s</button><button data-rate="31557600000">1,000 yr/s</button></div>
+<button class="go nextChapter" data-page="4">Next · Explore scale →</button>
+</div>
+<div><small>03　 /　 Light travel time</small><h2>There and back.</h2>
+<p id="thought" role="status">Imagine a perfect mirror at each end. Watch the Moon’s flash come back. How far has sunlight got?</p>
+<p class="fine">Voyager 1 · At its <a href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" target="_blank" rel="noopener">November 2026 milestone</a>, a radio signal took a full day to reach Earth. Try 4 hr/s for a 12-second round trip.</p>
+<p id="remaining" class="fine"></p>
+<details><summary>How the clocks work</summary><p>Each row spans a different distance. The dot shows the fraction travelled. Bodies are enlarged. The timer starts at 1× and pauses when you leave this chapter or hide the tab. Next milestone jumps to each signal’s first arrival and first return. Fast repeats become a steady line. The counter tracks completed round trips.</p>
+<p>We use 299,792.458 km/s in vacuum, mean lunar separation and one astronomical unit. Actual distances vary. Stellar and nebular times are approximate. Voyager 1 is fixed at one light-day for this experiment. The return assumes an instant reply. The spacecraft keeps moving.</p>
+<a target="_blank" rel="noopener" href="https://science.nasa.gov/moon/by-the-numbers/">NASA distances</a> · <a target="_blank" rel="noopener" href="https://physics.nist.gov/cuu/Constants/Value/c.html">NIST</a> · <a target="_blank" rel="noopener" href="https://science.nasa.gov/exoplanets/what-is-a-light-year/">Light-years</a></details>
+<button data-page="2">Back</button> <button class="go" data-page="4">Explore scale →</button></div>
+</section>
+<section hidden id="voyage">
+<div class="instrument">
+<div class="portal"><canvas id="atlas" width="1000" height="1000" aria-label="Illustrated voyage from a human iris to the cosmic web"></canvas>
+</div>
+<div class="ends"><label for="distance">Scale &amp; time</label><output id="spanSize"></output><span id="power"></span></div>
+<input id="distance" type="range" min="-2" max="26.9446" step="any" value="-2">
+<div class="ends limits"><span>Eye</span><span>Observable universe</span></div>
+<div class="pilot"><button class="go" id="sail">Travel out</button><button id="return">Return home</button></div>
+<div class="pilot"><button id="nearer">← Closer</button><button id="farther">Farther →</button></div><button class="go nextYear" data-page="5">Next · Cosmic Calendar →</button>
+</div>
+<div class="console"><small id="stage"></small>
+<h2 id="place">Inside an eye</h2>
+<p id="voice"></p>
+<p class="fine">Drag across the view for fine control. Move left to rewind or right to travel out. Motion and distances are compressed for illustration.</p>
+<details><summary>About the scale &amp; score</summary><p>The slider sets the camera and all motion together. Clouds, orbits, the Voyager signal and galactic rotation use different illustrative speeds. These are imagined observations with no shared historical date. Each step of one power of ten multiplies the scale by ten. The readout gives a sense of size. The Sun and Pillars of Creation markers show a schematic neighbourhood within the Milky Way. The illustrations compress distances and enlarge small objects for visibility. They are imagined views, with a Southern African landscape, stylised orbits and a simulated cosmic web. The outer circle marks what we can observe from here. Space may continue beyond it.</p>
+<p>Switch sound on for the score. Use the arrow buttons to step between scenes. The slider stops automatic travel.</p>
+<a href="https://science.nasa.gov/image-detail/the-cosmic-web-artists-impression/" target="_blank" rel="noopener">NASA · Cosmic web</a> · <a href="https://kids.esa.int/the_universe/" target="_blank" rel="noopener">ESA · Observable universe</a></details>
+<button data-page="3">Back to light</button> <button class="go" data-page="5">Cosmic Calendar →</button></div>
+</section>
+<section hidden id="calendar">
+<div class="instrument">
+<div class="film"><canvas id="epoch" width="880" height="660" aria-label="An illustrated journey from glowing gas to a galaxy, Earth and an observer"></canvas><span id="sceneNo"></span><div id="lost" hidden></div></div>
+<div class="ends"><label for="when"><span id="windowName">Full year</span></label><output id="date"></output></div>
+<input id="when" type="range" min="0" max="1000000" value="0" aria-label="Cosmic date">
+<div class="pilot"><button id="previous" aria-label="Previous moment">|‹</button><button id="rewind">Rewind</button><button id="playYear" class="go">Play year</button><button id="next" aria-label="Next moment">›|</button></div>
+<div hidden id="life"><label for="years">A lifetime in the final second</label>
+<div class="ends"><input id="years" type="number" min="1" max="125" value="80" aria-label="Years in a lifetime"><span>years</span><output id="moment"></output></div>
+<div id="lifeLine"><i></i></div>
+<button id="blink">Feel it in real time</button><span role="status" id="felt"></span></div>
+<div class="field-actions" id="windows"><button data-span="31536000">Year</button><button data-span="86400">Last day</button><button data-span="3600">Last hour</button><button data-span="1">Last second</button></div>
+</div>
+<div><small>05　 /　 Cosmic Calendar · Illustration</small><h2 id="headline"></h2>
+<div id="ago"></div><p id="story"></p>
+<div id="yearTrack" aria-hidden="true"><i></i></div>
+<p class="fine" id="legend"></p>
+<details><summary>How the year works</summary>
+<p>13.8 billion years fit into 365 days. One calendar second spans about 438 years. Midnight at the end of December is today. Playback slows around milestones. Drag across the artwork to move through the story or use the arrows to stop at each moment. Each slider window runs at a constant scale.</p>
+<p>The 16 AI-generated illustrations are imagined views. The dates mark selected moments, with time compressed between them. The thin gold line tracks the full year even as playback magnifies the final day, hour and second. Dates are approximate. The first stars have no confirmed birthday. The model places them 200 million years into the story.</p>
+<a href="https://science.nasa.gov/mission/webb/early-universe/" target="_blank" rel="noopener">NASA · Early universe</a> · <a href="https://science.nasa.gov/astrobiology/learning-resources/alp/how-did-life-first-emerge-on-earth/" target="_blank" rel="noopener">Earth</a> · <a href="https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" target="_blank" rel="noopener">Smithsonian · Homo sapiens</a></details>
+<button data-page="4">Scale</button> <button class="go" data-page="6">Write to the future →</button></div>
+</section>
+<section hidden>
+<div class="sky"><canvas id="iris" width="1000" height="1000" aria-label="A human iris drawn from thousands of points of starlight"></canvas></div>
+<div><small>06　 /　 Reflection</small><h2>And here <br>you are.</h2>
+<p>Vera　“The light that left those pillars thousands of years ago has reached a place where someone can wonder about it.”</p>
+<label for="note">What did you see differently today?</label>
+<textarea id="note" rows="3" maxlength="1200" placeholder="A note to your future self…"></textarea>
+<p class="fine">Saved only in this browser on this device. Anyone using this browser profile may read it.</p>
+<button id="save">Save note</button> <button id="clear">Erase note</button><p id="message" role="status"></p>
+<button class="go" data-page="0">Begin again</button> <a href="https://tg-arcade.peppylace32.chatgpt.site/">Arcade</a></div>
+</section>
+</main>
+<footer><span id="progress">Prologue　 /　 Artistic sky</span><button id="motion">Pause motion</button></footer>
+<dialog><div class="ends"><small>First light</small><button id="close">Close</button></div>
+<button data-page="0">00　The Observer</button><button data-page="1">01　Hubble Deep Field</button><button data-page="2">02　Pillars of Creation</button><button data-page="3">03　Light travel time</button><button data-page="4">04　Cosmic scale</button><button data-page="5">05　Cosmic Calendar</button><button data-page="6">06　Your journal</button>
+<p class="fine">Original text by Tomorrow Gazette. Vera’s lines are captions. The optional score is synthesised in your browser.</p>
+<a href="https://tg-arcade.peppylace32.chatgpt.site/">Visit the Arcade</a></dialog>
+<script src="travel.js"></script><script src="light.js"></script><script src="voyage.js"></script><script src="calendar.js"></script>
+</html>
